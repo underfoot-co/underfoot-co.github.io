@@ -100,7 +100,7 @@
         });
         if (!response.ok) throw new Error("Submission failed");
         form.reset();
-        if (interestInput) interestInput.value = "Pre-order [PRICE]";
+        if (interestInput) interestInput.value = "Waitlist";
         modeButtons.forEach((button, index) => {
           button.classList.toggle("is-active", index === 0);
           button.setAttribute("aria-pressed", String(index === 0));

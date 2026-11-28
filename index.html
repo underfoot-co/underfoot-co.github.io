@@ -21,11 +21,11 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- HEADER: Replace the logo file in /assets when your final mark is ready. -->
+  <!-- HEADER -->
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#top" aria-label="Underfoot home">
-        <img src="assets/underfoot-logo.png" alt="Underfoot" class="brand-logo">
+        <img src="assets/underfoot-logo.svg" alt="Underfoot" class="brand-logo">
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
         <span></span><span></span>
@@ -91,7 +91,7 @@
           <div class="video-placeholder">
             <div class="video-play" aria-hidden="true">▶</div>
             <p>UNDERFOOT / PRODUCT OVERVIEW</p>
-            <span>Add your YouTube video URL in the HTML to bring this frame to life.</span>
+            <span>Video coming soon.</span>
           </div>
           <noscript><p class="video-fallback">JavaScript is required to load the video. You can also <a href="[VIDEO_URL]">watch it on YouTube</a>.</p></noscript>
         </div>
@@ -173,7 +173,7 @@
       </div>
     </section>
 
-    <!-- ABOUT: Replace the founder image and name placeholders. -->
+    <!-- ABOUT: Replace the founder photo placeholder with a portrait when ready. -->
     <section class="about-section section-pad" id="about">
       <div class="container about-grid">
         <div class="founder-photo-wrap">
@@ -187,7 +187,7 @@
         <div class="about-copy">
           <p class="eyebrow">THE STORY UNDERFOOT</p>
           <h2>It started with<br><em>a question.</em></h2>
-          <p>I'm [YOUR NAME], a high school cross-country runner. After shin splints interrupted my running, I was told the way my foot hit the ground might be part of the story—but no one could show me what that looked like.</p>
+          <p>I'm Christopher Wang, a high school cross-country runner. After shin splints interrupted my running, I was told the way my foot hit the ground might be part of the story—but no one could show me what that looked like.</p>
           <p>So I started building a way to see it. I spoke with my coach, neighbors, a local running-store co-founder, physical therapists, and clinicians. They had different needs, but a shared challenge: getting a useful pressure map of the foot in motion. I also got feedback from two MIT alumni and a UT Austin researcher working on human-inspired robots.</p>
           <div class="mission-grid">
             <div><span class="mini-label">OUR MISSION</span><p>Help people recover and move better by giving them and their clinicians clear data on how they move.</p></div>
@@ -208,14 +208,11 @@
         </div>
         <div class="form-panel">
           <div class="form-mode" role="group" aria-label="Choose your interest">
-            <button class="mode-button is-active" type="button" data-interest="Pre-order [PRICE]" aria-pressed="true">Pre-order <span>[PRICE]</span></button>
+            <button class="mode-button is-active" type="button" data-interest="Waitlist" aria-pressed="true">Join the waitlist</button>
             <button class="mode-button" type="button" data-interest="Request a demo for my business" aria-pressed="false">Business demo</button>
           </div>
-          <!-- FORMSPREE SETUP: Create a form at https://formspree.io, then replace [FORMSPREE_URL]
-               in the form action below with your endpoint (for example https://formspree.io/f/xxxxabcd).
-               In Formspree, enable email notifications. This static form works on GitHub Pages. -->
-          <form id="interest-form" action="[FORMSPREE_URL]" method="POST">
-            <input type="hidden" name="interest" id="interest-type" value="Pre-order [PRICE]">
+          <form id="interest-form" action="https://formspree.io/f/xbgoezzl" method="POST">
+            <input type="hidden" name="interest" id="interest-type" value="Waitlist">
             <div class="form-row">
               <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
               <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
@@ -231,12 +228,12 @@
     </section>
   </main>
 
-  <!-- FOOTER: Replace [EMAIL] with your public contact address. -->
+  <!-- FOOTER -->
   <footer class="site-footer">
     <div class="container footer-top">
       <a class="footer-brand" href="#top">underfoot<span>.</span></a>
       <p>See how you hit the ground.</p>
-      <a class="footer-email" href="mailto:[EMAIL]">[EMAIL]</a>
+      <a class="footer-email" href="mailto:underfoot-co@proton.me">underfoot-co@proton.me</a>
     </div>
     <div class="container footer-bottom"><span>© Underfoot 2026</span><span>Movement, made visible.</span><a href="#top">Back to top ↑</a></div>
   </footer>
