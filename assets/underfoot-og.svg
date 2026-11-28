@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#F7F5F0"/>
+<circle cx="920" cy="315" r="255" fill="#E4EEEE"/>
+<path d="M930 75c-88-9-148 60-143 148 4 70-44 125-57 196-18 96 25 166 99 175 91 11 155-48 159-133 3-69 46-120 52-196 8-94-31-144-54-194-18-39-26-87-56-96Z" fill="#E4EEEE" stroke="#115B62" stroke-width="8"/>
+<g fill="#115B62"><circle cx="914" cy="133" r="11"/><circle cx="865" cy="236" r="11"/><circle cx="940" cy="256" r="11"/><circle cx="1012" cy="245" r="11"/><circle cx="841" cy="358" r="11"/><circle cx="930" cy="376" r="11"/><circle cx="1025" cy="361" r="11"/><circle cx="888" cy="484" r="11"/><circle cx="969" cy="503" r="11"/></g>
+<circle cx="969" cy="503" r="18" fill="#E07B42"/>
+<text x="90" y="235" font-family="Georgia,serif" font-size="92" font-weight="bold" fill="#115B62">See how you</text>
+<text x="90" y="340" font-family="Georgia,serif" font-size="92" font-weight="bold" fill="#115B62">hit the ground.</text>
+<text x="96" y="410" font-family="Arial,sans-serif" font-size="27" fill="#1A2A2C">Custom insoles. Pressure data. A clearer picture of movement.</text>
+<text x="96" y="535" font-family="Arial,sans-serif" font-size="26" font-weight="bold" fill="#115B62">underfoot<span fill="#E07B42">.</span></text>
+</svg>
