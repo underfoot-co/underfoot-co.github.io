@@ -59,7 +59,8 @@ p { margin: 0; }
 .hero { position: relative; background: radial-gradient(120% 90% at 70% 40%, #0F5C63 0%, var(--night) 62%); color: var(--paper); overflow: hidden; }
 .hero-inner { min-height: calc(100svh - 64px); display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 24px; padding-block: 56px; }
 .hero .mono { color: var(--orange); }
-.hero h1 { font-size: clamp(48px, 6.6vw, 100px); margin: 18px 0 22px; }
+.hero h1 { font-size: clamp(48px, 6.6vw, 100px); margin: 18px 0 14px; }
+.hero-tag { font: italic 800 clamp(22px, 2.4vw, 32px)/1.2 var(--heading); font-variation-settings: "SOFT" 60, "WONK" 1; color: var(--paper); margin-bottom: 22px; }
 .hero h1 em { color: var(--orange); }
 .hero-lede { font-size: clamp(18px, 1.6vw, 21px); color: #CFE0E0; max-width: 30ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
