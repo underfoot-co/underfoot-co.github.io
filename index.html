@@ -5,237 +5,224 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F5F0">
   <title>Underfoot — See how you hit the ground</title>
-  <meta name="description" content="Custom 3D-printed insoles with embedded pressure sensors that turn your foot's movement into clear, useful data.">
+  <meta name="description" content="Custom 3D-printed insoles with 7 embedded pressure sensors that map every step, from heel strike to toe-off.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Underfoot — See how you hit the ground">
-  <meta property="og:description" content="Custom-fit, sensor-enabled insoles that make your foot's movement visible.">
-  <meta property="og:image" content="assets/underfoot-og.svg">
+  <meta property="og:description" content="Custom 3D-printed insoles with 7 embedded pressure sensors that map every step, from heel strike to toe-off.">
+  <meta property="og:image" content="https://underfoot-co.github.io/assets/underfoot-og.svg">
   <meta property="og:url" content="https://underfoot-co.github.io/">
   <link rel="icon" href="assets/underfoot-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,700,60,1;9..144,800,60,1&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,800,60,1;1,9..144,800,60,1&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- HEADER -->
   <header class="site-header">
-    <div class="container nav-wrap">
-      <a class="brand" href="#top" aria-label="Underfoot home">
-        <img src="assets/underfoot-logo.svg" alt="Underfoot" class="brand-logo">
-      </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
-        <span></span><span></span>
-      </button>
-      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
-        <a href="#how-it-works">How it works</a>
-        <a href="#data">The data</a>
-        <a href="#who-its-for">Who it's for</a>
-        <a href="#about">About</a>
-        <a class="nav-cta" href="#join">Join the waitlist <span aria-hidden="true">↗</span></a>
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Underfoot home"><img src="assets/underfoot-logo.svg" alt="Underfoot" width="974" height="380"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html" aria-current="page">Product</a>
+        <a href="business.html">For clinics &amp; stores</a>
+        <a href="about.html">About</a>
+        <a class="btn btn-teal" href="waitlist.html">Join the waitlist</a>
       </nav>
     </div>
   </header>
-
   <main id="main">
-    <!-- HERO: Main message and animated insole illustration. -->
-    <section class="hero section-pad" id="top">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> A clearer picture of every step</p>
-          <h1>See how you<br><em>hit the ground.</em></h1>
-          <p class="hero-lede">Custom 3D-printed insoles turn the pressure under your feet into data you can understand and share.</p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#join">Join the waitlist <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="#video"><span class="play-icon" aria-hidden="true">▶</span> Watch the video</a>
-          </div>
-          <p class="hero-note">Made for your footprint. Built to show your movement.</p>
-        </div>
-        <div class="hero-art" aria-label="Illustration of an insole with pressure sensor points">
-          <div class="art-orbit orbit-one"></div>
-          <div class="art-orbit orbit-two"></div>
-          <div class="art-label label-heel">HEEL STRIKE</div>
-          <div class="art-label label-toe">TOE-OFF</div>
-          <img class="insole-product-image" src="assets/underfoot-insole-stl.png" alt="Three-dimensional rendering of the Underfoot custom insole base, based on the supplied STL design">
-          <div class="art-caption"><span class="caption-dot"></span> PRESSURE, MADE VISIBLE</div>
-        </div>
-      </div>
-      <div class="container hero-bottom">
-        <span>YOUR FOOTPRINT</span><span class="hero-bottom-rule"></span><span>YOUR PRESSURE DATA</span>
-      </div>
-    </section>
 
-    <!-- PROBLEM: Founder motivation, kept personal and non-diagnostic. -->
-    <section class="problem section-pad">
-      <div class="container problem-grid">
-        <p class="eyebrow">THE PROBLEM</p>
+    <section class="hero">
+      <div class="wrap hero-inner">
         <div>
-          <h2>I was told my running form was part of the problem.<br><em>But no one could show me how.</em></h2>
-          <p class="body-large">When shin splints interrupted my cross-country season, I wanted to understand what was happening each time my foot met the ground. The information I needed was hard to see. Underfoot started with a simple idea: make the pressure of movement visible.</p>
-          <p class="quiet-line">You can't learn from a pattern you can't see.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIDEO: Replace [VIDEO_URL] with a YouTube video ID or full embed URL. -->
-    <section class="video-section section-pad" id="video">
-      <div class="container">
-        <div class="section-heading section-heading-row">
-          <div><p class="eyebrow">TAKE A CLOSER LOOK</p><h2>Meet your movement.</h2></div>
-          <p class="section-intro">A quick look at how a custom insole can turn each step into a clearer picture.</p>
-        </div>
-        <div class="video-frame" data-video-url="[VIDEO_URL]">
-          <div class="video-placeholder">
-            <div class="video-play" aria-hidden="true">▶</div>
-            <p>UNDERFOOT / PRODUCT OVERVIEW</p>
-            <span>Video coming soon.</span>
+          <p class="mono">Custom pressure-mapping insoles</p>
+          <h1>See how you<br><em>hit the ground.</em></h1>
+          <p class="hero-lede">A custom 3D-printed insole with seven pressure sensors, made from your own footprint, that maps every step from heel strike to toe-off.</p>
+          <div class="hero-actions">
+            <a class="btn btn-orange" href="waitlist.html">Join the waitlist ↗</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
           </div>
-          <noscript><p class="video-fallback">JavaScript is required to load the video. You can also <a href="[VIDEO_URL]">watch it on YouTube</a>.</p></noscript>
         </div>
-        <p class="video-caption">From your own footprint to pressure data you can bring into the conversation.</p>
+        <div class="hero-visual"><div class="hero-glow"></div>
+          <img src="assets/img/insole-hero.webp" alt="The Underfoot insole: black TPU gyroid lattice with sensor pads and wire channels" width="1242" height="936" fetchpriority="high">
+        </div>
+      </div>
+      <div class="scroll-cue mono" aria-hidden="true">Scroll<i></i></div>
+    </section>
+
+    <section class="statement">
+      <div class="wrap">
+        <p class="mono">Why Underfoot</p>
+        <p class="big">Many running injuries come down to how you move. Underfoot shows you exactly where your weight lands.</p>
       </div>
     </section>
 
-    <!-- HOW IT WORKS: Three-step product explanation. -->
-    <section class="how-section section-pad" id="how-it-works">
-      <div class="container">
-        <p class="eyebrow">A FIT THAT STARTS WITH YOU</p>
-        <div class="section-heading section-heading-row">
-          <h2>Three steps.<br><em>A more personal fit.</em></h2>
-          <p class="section-intro">Shoe sizes vary across brands. Your footprint gives us a more useful starting point for fit and measurement.</p>
-        </div>
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-top"><span class="step-number">01</span><span class="step-symbol footprint-symbol" aria-hidden="true">⌁</span></div>
-            <h3>Your footprint</h3>
-            <p>Start with your barefoot footprint, pressed into clay or traced on paper.</p>
-            <span class="step-arrow" aria-hidden="true">↘</span>
-          </article>
-          <article class="step-card">
-            <div class="step-top"><span class="step-number">02</span><span class="step-symbol" aria-hidden="true">◒</span></div>
-            <h3>Your custom insole</h3>
-            <p>Your footprint guides a custom 3D-printed insole with embedded pressure sensors and a compact data logger. The printed base is covered with a 1 mm fabric / hard-foam layer.</p>
-            <span class="step-arrow" aria-hidden="true">↘</span>
-          </article>
-          <article class="step-card step-card-accent">
-            <div class="step-top"><span class="step-number">03</span><span class="step-symbol" aria-hidden="true">⌗</span></div>
-            <h3>Your pressure data</h3>
-            <p>See how pressure changes through a step, from heel strike to toe-off, in data you can share.</p>
-            <span class="step-arrow" aria-hidden="true">↗</span>
-          </article>
-        </div>
-        <p class="turnaround-note"><span class="tiny-orange-dot"></span> 3D printing makes same-day production possible.</p>
-      </div>
-    </section>
-
-    <!-- DATA: Four measurement categories. -->
-    <section class="data-section section-pad" id="data">
-      <div class="container">
-        <p class="eyebrow">WHAT BECOMES VISIBLE</p>
-        <div class="section-heading section-heading-row">
-          <h2>More than a footprint.<br><em>A picture in motion.</em></h2>
-          <p class="section-intro">Underfoot turns pressure captured underfoot into signals you and your clinician can explore together.</p>
-        </div>
-        <div class="metrics-grid">
-          <article class="metric-card"><span class="metric-index">01 / BALANCE</span><div class="metric-visual balance-visual"><span class="balance-bar left"></span><span class="balance-center"></span><span class="balance-bar right"></span></div><h3>Left–right differences</h3><p>Compare how pressure is distributed between your feet.</p></article>
-          <article class="metric-card"><span class="metric-index">02 / TIMING</span><div class="metric-visual timing-visual"><span class="time-line"></span><span class="time-tick"></span><span class="time-pulse">◌</span></div><h3>Ground contact time</h3><p>See how long each foot stays in contact with the ground.</p></article>
-          <article class="metric-card"><span class="metric-index">03 / FOREFOOT</span><div class="metric-visual toe-visual"><span></span><span></span><span></span><span></span><span></span></div><h3>Toe pressure</h3><p>Explore pressure patterns through the toes and forefoot.</p></article>
-          <article class="metric-card"><span class="metric-index">04 / SEQUENCE</span><div class="metric-visual path-visual"><svg viewBox="0 0 160 72" aria-hidden="true"><path d="M14 57 C38 58 39 29 68 37 S103 48 145 10" fill="none" stroke="#115B62" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="14" cy="57" r="5" fill="#115B62"/><circle cx="68" cy="37" r="5" fill="#115B62"/><circle cx="145" cy="10" r="6" fill="#E07B42"/></svg></div><h3>Pressure path</h3><p>Follow how pressure travels across the foot during a step.</p></article>
-        </div>
-        <p class="data-disclaimer">Underfoot provides movement and pressure data. It does not diagnose or treat medical conditions.</p>
-      </div>
-    </section>
-
-    <!-- AUDIENCE: Individual and professional use cases. -->
-    <section class="audience-section section-pad" id="who-its-for">
-      <div class="container">
-        <p class="eyebrow">BUILT FOR BETTER QUESTIONS</p>
-        <h2>One tool. Different perspectives.</h2>
-        <div class="audience-grid">
-          <article class="audience-card">
-            <div class="audience-icon" aria-hidden="true">↗</div>
-            <p class="audience-kicker">FOR RUNNERS & INDIVIDUALS</p>
-            <h3>Understand your own movement.</h3>
-            <p>If you care about your gait, Underfoot can give you data to explore and bring to a conversation with your doctor, physical therapist, or running store.</p>
-            <a href="#join" class="inline-link">Get on the list <span aria-hidden="true">→</span></a>
-          </article>
-          <article class="audience-card audience-card-dark">
-            <div class="audience-icon" aria-hidden="true">⌁</div>
-            <p class="audience-kicker">FOR CLINICS & RUNNING STORES</p>
-            <h3>Bring pressure data into your practice.</h3>
-            <p>Underfoot can make custom insoles for your team or train your staff to make them in-house—supporting clearer conversations and a more informed customer experience.</p>
-            <a href="#join" class="inline-link">Request a business demo <span aria-hidden="true">→</span></a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ABOUT: Replace the founder photo placeholder with a portrait when ready. -->
-    <section class="about-section section-pad" id="about">
-      <div class="container about-grid">
-        <div class="founder-photo-wrap">
-          <div class="founder-photo-placeholder">
-            <span class="photo-mark">U.</span>
-            <span>FOUNDER PHOTO</span>
-            <small>Replace with your portrait</small>
+    <section class="scene pressure" id="how" aria-label="How a step is measured">
+      <div class="scene-pin">
+        <div class="wrap scene-grid">
+          <div class="scene-copy">
+            <p class="mono">Seven sensors. One step.</p>
+            <h2>Watch pressure<br><em>travel.</em></h2>
+            <ol class="phase-list">
+              <li class="on"><h3>Heel strike</h3><p>Two heel sensors catch the moment your foot lands, and how hard.</p></li>
+              <li><h3>Midstance</h3><p>Weight rolls onto the midfoot. Inner and outer sensors show which way it leans.</p></li>
+              <li><h3>Forefoot loading</h3><p>Three forefoot sensors map how pressure spreads across the ball of your foot.</p></li>
+              <li><h3>Toe-off</h3><p>The push-off. Timing it gives your ground contact time.</p></li>
+            </ol>
           </div>
-          <div class="photo-caption"><span class="tiny-orange-dot"></span> BUILT FROM A RUNNER'S QUESTION</div>
-        </div>
-        <div class="about-copy">
-          <p class="eyebrow">THE STORY UNDERFOOT</p>
-          <h2>It started with<br><em>a question.</em></h2>
-          <p>I'm Christopher Wang, a high school cross-country runner. After shin splints interrupted my running, I was told the way my foot hit the ground might be part of the story—but no one could show me what that looked like.</p>
-          <p>So I started building a way to see it. I spoke with my coach, neighbors, a local running-store co-founder, physical therapists, and clinicians. They had different needs, but a shared challenge: getting a useful pressure map of the foot in motion. I also got feedback from two MIT alumni and a UT Austin researcher working on human-inspired robots.</p>
-          <div class="mission-grid">
-            <div><span class="mini-label">OUR MISSION</span><p>Help people recover and move better by giving them and their clinicians clear data on how they move.</p></div>
-            <div><span class="mini-label">OUR VISION</span><p>Fewer injuries and faster recovery, across many industries.</p></div>
+          <div style="position:relative">
+            <svg class="insole-map" viewBox="0 0 115 294" role="img" aria-label="Insole pressure map">
+<defs><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<path class="outline" d="M104.9,97.9 L105.0,99.6 L105.0,101.5 L105.0,103.5 L105.0,105.5 L105.0,107.4 L105.0,109.4 L104.9,111.3 L104.7,113.2 L104.6,115.0 L104.4,116.8 L104.2,118.6 L104.0,120.4 L103.7,122.2 L103.4,123.9 L103.2,125.6 L102.9,127.4 L102.6,129.0 L102.3,130.7 L102.0,132.4 L101.6,134.1 L101.3,135.7 L100.9,137.4 L100.6,139.0 L100.2,140.7 L99.9,142.3 L99.5,144.0 L99.2,145.6 L98.8,147.3 L98.4,148.9 L98.1,150.5 L97.7,152.1 L97.3,153.8 L96.9,155.4 L96.6,157.0 L96.2,158.7 L95.9,160.3 L95.5,162.0 L95.2,163.7 L94.9,165.4 L94.6,167.1 L94.3,168.8 L94.1,170.5 L93.8,172.3 L93.6,174.0 L93.4,175.8 L93.2,177.7 L93.0,179.5 L92.9,181.3 L92.8,183.2 L92.7,185.1 L92.5,187.0 L92.5,188.9 L92.4,190.8 L92.3,192.7 L92.2,194.7 L92.2,196.6 L92.1,198.5 L92.0,200.5 L92.0,202.4 L91.9,204.4 L91.9,206.3 L91.8,208.2 L91.8,210.2 L91.7,212.2 L91.7,214.2 L91.6,216.1 L91.5,218.0 L91.5,219.9 L91.4,221.9 L91.3,223.8 L91.3,225.7 L91.2,227.6 L91.1,229.5 L91.0,231.4 L90.8,233.3 L90.7,235.1 L90.6,237.0 L90.4,238.9 L90.2,240.7 L90.1,242.5 L89.8,244.3 L89.6,246.1 L89.4,247.9 L89.2,249.6 L88.9,251.4 L88.6,253.1 L88.3,254.8 L88.0,256.4 L87.6,258.1 L87.2,259.7 L86.7,261.2 L86.2,262.7 L85.7,264.2 L85.2,265.6 L84.5,267.0 L83.8,268.3 L83.1,269.5 L82.3,270.7 L81.4,271.8 L80.5,272.9 L79.5,274.0 L78.6,275.0 L77.5,276.0 L76.5,276.9 L75.4,277.8 L74.2,278.7 L73.0,279.5 L71.8,280.2 L70.5,280.9 L69.1,281.6 L67.7,282.2 L66.3,282.7 L64.7,283.1 L63.0,283.5 L61.2,283.7 L59.3,283.8 L57.4,283.8 L55.4,283.8 L53.5,283.7 L51.7,283.5 L50.0,283.2 L48.3,282.9 L46.7,282.5 L45.2,282.0 L43.7,281.5 L42.3,280.9 L40.9,280.3 L39.6,279.6 L38.4,278.8 L37.2,278.0 L36.1,277.1 L35.0,276.2 L34.0,275.2 L33.1,274.1 L32.2,273.0 L31.4,271.8 L30.6,270.6 L29.9,269.3 L29.3,267.9 L28.7,266.5 L28.1,265.1 L27.6,263.6 L27.2,262.0 L26.9,260.3 L26.6,258.6 L26.5,256.7 L26.5,254.7 L26.5,252.7 L26.5,250.7 L26.5,248.7 L26.5,246.7 L26.6,244.8 L26.7,242.9 L26.8,241.0 L27.0,239.2 L27.2,237.4 L27.3,235.5 L27.5,233.7 L27.7,231.9 L27.8,230.0 L28.0,228.2 L28.1,226.3 L28.2,224.4 L28.3,222.5 L28.4,220.6 L28.4,218.7 L28.4,216.8 L28.3,214.9 L28.1,213.1 L28.0,211.2 L27.8,209.4 L27.5,207.7 L27.2,206.0 L26.9,204.3 L26.5,202.7 L26.1,201.1 L25.7,199.5 L25.2,198.0 L24.8,196.4 L24.4,194.8 L24.0,193.2 L23.5,191.7 L23.0,190.2 L22.6,188.6 L22.2,187.0 L21.7,185.5 L21.2,184.0 L20.8,182.4 L20.3,180.9 L19.9,179.3 L19.5,177.7 L19.1,176.1 L18.6,174.6 L18.2,173.0 L17.9,171.4 L17.5,169.7 L17.1,168.1 L16.8,166.4 L16.4,164.8 L16.1,163.1 L15.8,161.5 L15.4,159.8 L15.1,158.1 L14.8,156.4 L14.6,154.6 L14.3,152.9 L14.1,151.1 L13.8,149.4 L13.6,147.6 L13.4,145.8 L13.2,144.0 L13.1,142.1 L12.9,140.3 L12.7,138.5 L12.6,136.6 L12.5,134.7 L12.3,132.9 L12.2,131.0 L12.1,129.1 L12.0,127.2 L11.9,125.3 L11.9,123.4 L11.8,121.4 L11.7,119.5 L11.6,117.6 L11.6,115.6 L11.5,113.7 L11.4,111.8 L11.3,109.9 L11.2,108.0 L11.1,106.1 L11.0,104.2 L10.9,102.3 L10.8,100.4 L10.7,98.5 L10.6,96.6 L10.5,94.7 L10.4,92.8 L10.3,90.9 L10.2,89.0 L10.1,87.1 L10.0,85.2 L10.0,83.2 L10.0,81.2 L10.0,79.2 L10.0,77.2 L10.0,75.2 L10.0,73.2 L10.1,71.3 L10.2,69.4 L10.3,67.5 L10.5,65.7 L10.7,63.9 L10.9,62.1 L11.1,60.3 L11.4,58.6 L11.7,56.9 L12.0,55.2 L12.3,53.5 L12.6,51.8 L13.0,50.2 L13.4,48.6 L13.7,46.9 L14.1,45.3 L14.5,43.7 L14.9,42.1 L15.3,40.5 L15.8,39.0 L16.3,37.5 L16.8,36.0 L17.3,34.5 L17.9,33.1 L18.6,31.8 L19.3,30.5 L20.0,29.2 L20.8,28.0 L21.6,26.8 L22.4,25.6 L23.2,24.4 L24.0,23.2 L24.9,22.1 L25.8,21.0 L26.8,20.0 L27.7,18.9 L28.7,17.9 L29.7,16.9 L30.8,16.0 L31.9,15.1 L33.1,14.3 L34.3,13.5 L35.5,12.7 L36.9,12.1 L38.3,11.5 L39.8,11.0 L41.4,10.6 L43.1,10.3 L44.8,10.1 L46.6,10.0 L48.4,10.1 L50.1,10.3 L51.8,10.6 L53.4,11.1 L54.9,11.6 L56.3,12.1 L57.8,12.7 L59.1,13.3 L60.4,14.0 L61.7,14.7 L63.0,15.5 L64.2,16.3 L65.3,17.1 L66.5,18.0 L67.6,18.8 L68.8,19.7 L69.9,20.6 L70.9,21.5 L72.0,22.5 L73.0,23.4 L74.1,24.4 L75.1,25.3 L76.1,26.4 L77.0,27.4 L78.0,28.5 L78.9,29.5 L79.8,30.6 L80.7,31.7 L81.6,32.8 L82.5,34.0 L83.4,35.1 L84.2,36.2 L85.0,37.4 L85.8,38.6 L86.6,39.8 L87.4,41.1 L88.1,42.3 L88.9,43.6 L89.6,44.8 L90.4,46.1 L91.1,47.4 L91.8,48.7 L92.4,50.0 L93.1,51.4 L93.7,52.7 L94.3,54.1 L94.9,55.5 L95.5,56.9 L96.1,58.3 L96.7,59.8 L97.2,61.2 L97.7,62.7 L98.2,64.2 L98.7,65.7 L99.2,67.2 L99.7,68.7 L100.1,70.3 L100.5,71.9 L101.0,73.5 L101.4,75.1 L101.7,76.7 L102.1,78.3 L102.5,80.0 L102.8,81.6 L103.1,83.3 L103.4,85.0 L103.7,86.8 L103.9,88.5 L104.2,90.3 L104.4,92.1 L104.6,93.9 L104.7,95.6 L104.9,97.2 Z"/>
+<path class="route" d="M28.6,179.6 L28.6,181.2 L28.6,184.0 L28.9,187.0 L29.7,190.0 L30.8,193.0 L32.8,196.0 L34.2,199.0 L34.7,202.0 L35.6,205.0 L36.5,208.0 L37.2,211.0 L37.9,214.0 L39.4,217.0 L41.2,220.0 L41.6,223.0 L41.3,226.0 L40.5,229.0 L39.7,232.0 L38.9,235.0 L38.0,238.0 L37.5,241.0 L37.4,244.0 L37.7,247.0 L39.0,250.0 L41.6,252.9 L44.6,255.3 L47.6,256.6 L50.6,257.5 L53.6,258.3 L56.6,259.1 L59.6,259.9 L62.6,260.7 L65.6,261.5 L68.6,262.4 L71.6,263.9 L74.6,265.6 L77.6,266.7 L80.2,268.4"/>
+<path class="route" d="M29.1,123.1 L29.1,124.7 L29.1,127.5 L29.2,130.5 L29.8,133.5 L30.8,136.5 L32.1,139.5 L33.8,142.5 L35.8,145.5 L38.0,148.5 L39.9,151.5 L41.3,154.5 L42.0,157.5 L42.1,160.5 L42.1,163.5 L42.0,166.5 L41.6,169.5 L41.1,172.5 L40.5,175.5 L39.9,178.5 L39.3,181.5 L38.7,184.5 L38.0,187.5 L37.4,190.5 L36.5,193.5 L34.9,196.5 L34.4,199.5 L34.9,202.5 L35.8,205.5 L36.6,208.5 L37.4,211.5 L38.1,214.5 L39.7,217.5 L41.4,220.5 L41.6,223.5 L41.1,226.5 L40.4,229.5 L39.6,232.5 L38.7,235.5 L37.9,238.5 L37.4,241.5 L37.4,244.5 L37.8,247.5 L39.4,250.5 L42.1,253.4 L45.1,255.5 L48.1,256.7 L51.1,257.6 L54.1,258.4 L57.1,259.2 L60.1,260.0 L63.1,260.8 L66.1,261.6 L69.1,262.6 L72.1,264.2 L75.1,265.8 L78.1,266.9 L80.4,268.5"/>
+<path class="route" d="M58.8,222.8 L59.3,221.0 L60.9,218.3 L63.6,215.8 L66.6,214.0 L69.0,211.9 L69.6,209.0 L68.7,206.0 L66.3,203.1 L63.4,201.4 L60.4,201.0 L57.4,201.3 L54.4,202.7 L51.4,204.9 L48.9,207.7 L47.6,210.7 L46.6,213.7 L45.3,216.7 L43.3,219.7 L42.0,222.7 L41.3,225.7 L40.6,228.7 L39.8,231.7 L38.9,234.7 L38.1,237.7 L37.5,240.7 L37.4,243.7 L37.6,246.7 L38.8,249.7 L41.4,252.7 L44.4,255.1 L47.4,256.5 L50.4,257.4 L53.4,258.2 L56.4,259.0 L59.4,259.8 L62.4,260.6 L65.4,261.4 L68.4,262.3 L71.4,263.7 L74.4,265.5 L77.4,266.6 L80.1,268.2"/>
+<path class="route" d="M68.6,117.6 L68.6,119.2 L68.6,122.0 L68.5,125.0 L68.3,128.0 L68.0,131.0 L67.7,134.0 L67.3,137.0 L66.9,140.0 L66.5,143.0 L66.0,146.0 L65.6,149.0 L65.1,152.0 L64.5,155.0 L63.9,158.0 L63.3,161.0 L62.5,164.0 L61.6,167.0 L60.6,170.0 L60.0,173.0 L59.7,176.0 L58.5,179.0 L56.4,182.0 L54.3,185.0 L52.5,188.0 L51.1,191.0 L50.0,194.0 L49.1,197.0 L48.5,200.0 L48.5,203.0 L48.6,206.0 L48.1,209.0 L47.2,212.0 L46.1,215.0 L44.5,218.0 L42.6,221.0 L41.7,224.0 L41.0,227.0 L40.3,230.0 L39.4,233.0 L38.6,236.0 L37.8,239.0 L37.4,242.0 L37.4,245.0 L38.0,248.0 L39.8,251.0 L42.6,253.8 L45.6,255.8 L48.6,256.9 L51.6,257.8 L54.6,258.6 L57.6,259.4 L60.6,260.2 L63.6,261.0 L66.6,261.8 L69.6,262.9 L72.6,264.5 L75.6,266.0 L78.6,267.1 L80.5,268.6"/>
+<path class="route" d="M73.8,226.8 L74.2,225.0 L74.3,222.2 L73.5,219.2 L72.1,216.2 L70.3,213.2 L69.8,210.2 L69.3,207.2 L67.5,204.2 L64.6,201.9 L61.6,201.0 L58.6,201.1 L55.6,202.0 L52.6,204.0 L49.8,206.5 L48.0,209.5 L47.0,212.5 L45.9,215.5 L44.2,218.5 L42.4,221.5 L41.6,224.5 L40.9,227.5 L40.1,230.5 L39.3,233.5 L38.4,236.5 L37.7,239.5 L37.4,242.5 L37.4,245.5 L38.2,248.5 L40.2,251.4 L43.1,254.2 L46.1,256.0 L49.1,257.1 L52.1,257.9 L55.1,258.7 L58.1,259.5 L61.1,260.3 L64.1,261.1 L67.1,261.9 L70.1,263.1 L73.1,264.8 L76.1,266.2 L79.1,267.4 L80.5,268.6"/>
+<path class="route" d="M81.1,200.8 L81.4,202.7 L81.8,205.5 L82.6,208.5 L83.6,211.5 L84.8,214.5 L85.8,217.5 L86.5,220.5 L86.6,223.5 L86.5,226.5 L85.9,229.5 L85.1,232.5 L84.2,235.5 L83.3,238.5 L82.5,241.5 L81.9,244.5 L81.4,247.5 L81.2,250.5 L81.1,253.5 L81.3,256.5 L81.1,259.5 L80.5,262.5 L80.2,265.4 L80.6,268.2"/>
+<path class="route" d="M91.6,134.1 L91.6,135.7 L91.6,138.5 L91.6,141.5 L91.4,144.5 L90.9,147.5 L90.1,150.5 L89.0,153.5 L87.4,156.5 L85.2,159.4 L82.4,162.3 L79.4,164.7 L76.4,166.9 L73.4,168.9 L70.4,170.9 L67.4,173.0 L64.4,175.0 L61.4,176.5 L58.7,179.0 L56.4,182.0 L54.3,185.0 L52.5,188.0 L51.1,191.0 L50.0,194.0 L49.1,197.0 L48.5,200.0 L48.5,203.0 L48.6,206.0 L48.1,209.0 L47.2,212.0 L46.1,215.0 L44.5,218.0 L42.6,221.0 L41.7,224.0 L41.0,227.0 L40.3,230.0 L39.4,233.0 L38.6,236.0 L37.8,239.0 L37.4,242.0 L37.4,245.0 L38.0,248.0 L39.8,251.0 L42.6,253.8 L45.6,255.8 L48.6,256.9 L51.6,257.8 L54.6,258.6 L57.6,259.4 L60.6,260.2 L63.6,261.0 L66.6,261.8 L69.6,262.9 L72.6,264.5 L75.6,266.0 L78.6,267.1 L80.5,268.6"/>
+<circle class="heat" cx="28.6" cy="158.7" r="8" data-a="0.340" data-b="0.720"/>
+<circle class="pad" cx="28.6" cy="158.7" r="6.2"/>
+<circle class="heat" cx="29.0" cy="102.2" r="8" data-a="0.547" data-b="0.927"/>
+<circle class="pad" cx="29.0" cy="102.2" r="6.2"/>
+<circle class="heat" cx="68.6" cy="96.7" r="8" data-a="0.567" data-b="0.947"/>
+<circle class="pad" cx="68.6" cy="96.7" r="6.2"/>
+<circle class="heat" cx="78.4" cy="180.2" r="8" data-a="0.261" data-b="0.641"/>
+<circle class="pad" cx="78.4" cy="180.2" r="6.2"/>
+<circle class="heat" cx="91.7" cy="113.1" r="8" data-a="0.507" data-b="0.887"/>
+<circle class="pad" cx="91.7" cy="113.1" r="6.2"/>
+<circle class="heat" cx="53.1" cy="242.0" r="8" data-a="0.035" data-b="0.415"/>
+<circle class="pad" cx="53.1" cy="242.0" r="6.2"/>
+<circle class="heat" cx="77.1" cy="246.0" r="8" data-a="0.020" data-b="0.400"/>
+<circle class="pad" cx="77.1" cy="246.0" r="6.2"/>
+<path class="cop" d="M65.6,253.0 L69.6,220.0 L75.6,185.0 L67.6,145.0 L57.6,105.0 L43.6,65.0 L39.6,33.0"/><circle class="cop-head" r="3.6" cx="0" cy="0" style="opacity:0"/>
+</svg>
+            <div class="readout" aria-hidden="true">PHASE <b data-read="phase">Heel strike</b><br>ACTIVE SENSORS <b data-read="count">0 / 7</b></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SIGNUP: Formspree handles submissions; JS provides inline success feedback. -->
-    <section class="join-section section-pad" id="join">
-      <div class="container join-grid">
-        <div class="join-copy">
-          <p class="eyebrow">BE PART OF WHAT'S NEXT</p>
-          <h2>Make your next step<br><em>more informed.</em></h2>
-          <p>We're building Underfoot with runners and movement professionals. Tell us what you're interested in and we'll keep you in the loop.</p>
-          <div class="join-footnote"><span class="tiny-orange-dot"></span> Early interest helps shape what we build next.</div>
+    <section class="scene process" aria-label="How an Underfoot insole is made">
+      <div class="scene-pin">
+        <div class="process-head wrap">
+          <p class="mono">Made from your footprint</p>
+          <h2>From your footprint<br><em>to the same day.</em></h2>
         </div>
-        <div class="form-panel">
-          <div class="form-mode" role="group" aria-label="Choose your interest">
-            <button class="mode-button is-active" type="button" data-interest="Waitlist" aria-pressed="true">Join the waitlist</button>
-            <button class="mode-button" type="button" data-interest="Request a demo for my business" aria-pressed="false">Business demo</button>
+        <div class="process-stage">
+          <figure class="on"><svg class="footprint-svg" viewBox="-40 -20 195 334" role="img" aria-label="A footprint pressed into clay"><rect class="clay" x="-38" y="-18" width="191" height="330" rx="18"/><path class="print" d="M104.9,97.9 L105.0,99.6 L105.0,101.5 L105.0,103.5 L105.0,105.5 L105.0,107.4 L105.0,109.4 L104.9,111.3 L104.7,113.2 L104.6,115.0 L104.4,116.8 L104.2,118.6 L104.0,120.4 L103.7,122.2 L103.4,123.9 L103.2,125.6 L102.9,127.4 L102.6,129.0 L102.3,130.7 L102.0,132.4 L101.6,134.1 L101.3,135.7 L100.9,137.4 L100.6,139.0 L100.2,140.7 L99.9,142.3 L99.5,144.0 L99.2,145.6 L98.8,147.3 L98.4,148.9 L98.1,150.5 L97.7,152.1 L97.3,153.8 L96.9,155.4 L96.6,157.0 L96.2,158.7 L95.9,160.3 L95.5,162.0 L95.2,163.7 L94.9,165.4 L94.6,167.1 L94.3,168.8 L94.1,170.5 L93.8,172.3 L93.6,174.0 L93.4,175.8 L93.2,177.7 L93.0,179.5 L92.9,181.3 L92.8,183.2 L92.7,185.1 L92.5,187.0 L92.5,188.9 L92.4,190.8 L92.3,192.7 L92.2,194.7 L92.2,196.6 L92.1,198.5 L92.0,200.5 L92.0,202.4 L91.9,204.4 L91.9,206.3 L91.8,208.2 L91.8,210.2 L91.7,212.2 L91.7,214.2 L91.6,216.1 L91.5,218.0 L91.5,219.9 L91.4,221.9 L91.3,223.8 L91.3,225.7 L91.2,227.6 L91.1,229.5 L91.0,231.4 L90.8,233.3 L90.7,235.1 L90.6,237.0 L90.4,238.9 L90.2,240.7 L90.1,242.5 L89.8,244.3 L89.6,246.1 L89.4,247.9 L89.2,249.6 L88.9,251.4 L88.6,253.1 L88.3,254.8 L88.0,256.4 L87.6,258.1 L87.2,259.7 L86.7,261.2 L86.2,262.7 L85.7,264.2 L85.2,265.6 L84.5,267.0 L83.8,268.3 L83.1,269.5 L82.3,270.7 L81.4,271.8 L80.5,272.9 L79.5,274.0 L78.6,275.0 L77.5,276.0 L76.5,276.9 L75.4,277.8 L74.2,278.7 L73.0,279.5 L71.8,280.2 L70.5,280.9 L69.1,281.6 L67.7,282.2 L66.3,282.7 L64.7,283.1 L63.0,283.5 L61.2,283.7 L59.3,283.8 L57.4,283.8 L55.4,283.8 L53.5,283.7 L51.7,283.5 L50.0,283.2 L48.3,282.9 L46.7,282.5 L45.2,282.0 L43.7,281.5 L42.3,280.9 L40.9,280.3 L39.6,279.6 L38.4,278.8 L37.2,278.0 L36.1,277.1 L35.0,276.2 L34.0,275.2 L33.1,274.1 L32.2,273.0 L31.4,271.8 L30.6,270.6 L29.9,269.3 L29.3,267.9 L28.7,266.5 L28.1,265.1 L27.6,263.6 L27.2,262.0 L26.9,260.3 L26.6,258.6 L26.5,256.7 L26.5,254.7 L26.5,252.7 L26.5,250.7 L26.5,248.7 L26.5,246.7 L26.6,244.8 L26.7,242.9 L26.8,241.0 L27.0,239.2 L27.2,237.4 L27.3,235.5 L27.5,233.7 L27.7,231.9 L27.8,230.0 L28.0,228.2 L28.1,226.3 L28.2,224.4 L28.3,222.5 L28.4,220.6 L28.4,218.7 L28.4,216.8 L28.3,214.9 L28.1,213.1 L28.0,211.2 L27.8,209.4 L27.5,207.7 L27.2,206.0 L26.9,204.3 L26.5,202.7 L26.1,201.1 L25.7,199.5 L25.2,198.0 L24.8,196.4 L24.4,194.8 L24.0,193.2 L23.5,191.7 L23.0,190.2 L22.6,188.6 L22.2,187.0 L21.7,185.5 L21.2,184.0 L20.8,182.4 L20.3,180.9 L19.9,179.3 L19.5,177.7 L19.1,176.1 L18.6,174.6 L18.2,173.0 L17.9,171.4 L17.5,169.7 L17.1,168.1 L16.8,166.4 L16.4,164.8 L16.1,163.1 L15.8,161.5 L15.4,159.8 L15.1,158.1 L14.8,156.4 L14.6,154.6 L14.3,152.9 L14.1,151.1 L13.8,149.4 L13.6,147.6 L13.4,145.8 L13.2,144.0 L13.1,142.1 L12.9,140.3 L12.7,138.5 L12.6,136.6 L12.5,134.7 L12.3,132.9 L12.2,131.0 L12.1,129.1 L12.0,127.2 L11.9,125.3 L11.9,123.4 L11.8,121.4 L11.7,119.5 L11.6,117.6 L11.6,115.6 L11.5,113.7 L11.4,111.8 L11.3,109.9 L11.2,108.0 L11.1,106.1 L11.0,104.2 L10.9,102.3 L10.8,100.4 L10.7,98.5 L10.6,96.6 L10.5,94.7 L10.4,92.8 L10.3,90.9 L10.2,89.0 L10.1,87.1 L10.0,85.2 L10.0,83.2 L10.0,81.2 L10.0,79.2 L10.0,77.2 L10.0,75.2 L10.0,73.2 L10.1,71.3 L10.2,69.4 L10.3,67.5 L10.5,65.7 L10.7,63.9 L10.9,62.1 L11.1,60.3 L11.4,58.6 L11.7,56.9 L12.0,55.2 L12.3,53.5 L12.6,51.8 L13.0,50.2 L13.4,48.6 L13.7,46.9 L14.1,45.3 L14.5,43.7 L14.9,42.1 L15.3,40.5 L15.8,39.0 L16.3,37.5 L16.8,36.0 L17.3,34.5 L17.9,33.1 L18.6,31.8 L19.3,30.5 L20.0,29.2 L20.8,28.0 L21.6,26.8 L22.4,25.6 L23.2,24.4 L24.0,23.2 L24.9,22.1 L25.8,21.0 L26.8,20.0 L27.7,18.9 L28.7,17.9 L29.7,16.9 L30.8,16.0 L31.9,15.1 L33.1,14.3 L34.3,13.5 L35.5,12.7 L36.9,12.1 L38.3,11.5 L39.8,11.0 L41.4,10.6 L43.1,10.3 L44.8,10.1 L46.6,10.0 L48.4,10.1 L50.1,10.3 L51.8,10.6 L53.4,11.1 L54.9,11.6 L56.3,12.1 L57.8,12.7 L59.1,13.3 L60.4,14.0 L61.7,14.7 L63.0,15.5 L64.2,16.3 L65.3,17.1 L66.5,18.0 L67.6,18.8 L68.8,19.7 L69.9,20.6 L70.9,21.5 L72.0,22.5 L73.0,23.4 L74.1,24.4 L75.1,25.3 L76.1,26.4 L77.0,27.4 L78.0,28.5 L78.9,29.5 L79.8,30.6 L80.7,31.7 L81.6,32.8 L82.5,34.0 L83.4,35.1 L84.2,36.2 L85.0,37.4 L85.8,38.6 L86.6,39.8 L87.4,41.1 L88.1,42.3 L88.9,43.6 L89.6,44.8 L90.4,46.1 L91.1,47.4 L91.8,48.7 L92.4,50.0 L93.1,51.4 L93.7,52.7 L94.3,54.1 L94.9,55.5 L95.5,56.9 L96.1,58.3 L96.7,59.8 L97.2,61.2 L97.7,62.7 L98.2,64.2 L98.7,65.7 L99.2,67.2 L99.7,68.7 L100.1,70.3 L100.5,71.9 L101.0,73.5 L101.4,75.1 L101.7,76.7 L102.1,78.3 L102.5,80.0 L102.8,81.6 L103.1,83.3 L103.4,85.0 L103.7,86.8 L103.9,88.5 L104.2,90.3 L104.4,92.1 L104.6,93.9 L104.7,95.6 L104.9,97.2 Z"/></svg></figure>
+          <figure><img src="assets/img/insole-gyroid.webp" alt="The printed insole: gyroid TPU lattice with channel floors" width="1108" height="819" loading="lazy"></figure>
+          <figure><img src="assets/img/insole-hero.webp" alt="The finished insole with seven force sensors in their pads" width="1242" height="936" loading="lazy"></figure>
+        </div>
+        <div class="process-steps">
+          <div class="on"><span class="mono">01</span><h3>Step in clay</h3><p>Your barefoot print, in clay or on paper, becomes the shape of the insole. No guessing between shoe brands.</p></div>
+          <div><span class="mono">02</span><h3>Printed in TPU</h3><p>Flexible gyroid lattice with channels for every wire, printed in about an hour and a half.</p></div>
+          <div><span class="mono">03</span><h3>Wired &amp; covered</h3><p>Seven sensors drop into their pads, wires run through the channels, and a fabric cover finishes it.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="scene explode" data-gap="0.2" aria-label="Inside the insole">
+      <div class="scene-pin">
+        <div class="wrap scene-grid">
+          <div class="scene-copy">
+            <p class="mono">Inside the insole</p>
+            <h2>About 4 mm.<br><em>Three layers.</em></h2>
+            <p class="lede">A 3 mm printed core and a 1 mm fabric cover. Thin enough to slip into the shoes you already run in.</p>
           </div>
-          <form id="interest-form" action="https://formspree.io/f/xbgoezzl" method="POST">
-            <input type="hidden" name="interest" id="interest-type" value="Waitlist">
-            <div class="form-row">
-              <div class="field"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required></div>
-              <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+          <div class="stack" style="aspect-ratio:1108/819">
+            <img src="assets/img/insole-wiring.webp" alt="" width="1108" height="819" loading="lazy">
+            <img src="assets/img/insole-gyroid.webp" alt="" width="1108" height="819" loading="lazy">
+            <img src="assets/img/insole-cover.webp" alt="Exploded view of the insole: fabric cover, gyroid core, sensors and wires" width="1108" height="819" loading="lazy">
+            <div class="callouts">
+              <div class="callout" data-at="0.55" style="left:60%;top:14%"><span>1 mm fabric cover</span></div>
+              <div class="callout" data-at="0.7" style="left:64%;top:47%"><span>Gyroid TPU core, open lattice</span></div>
+              <div class="callout" data-at="0.85" style="left:58%;top:80%"><span>7 force sensors + wire channels</span></div>
             </div>
-            <div class="field"><label for="role">I am a…</label><select id="role" name="role" required><option value="" disabled selected>Select one</option><option>Runner / individual</option><option>Clinic or PT</option><option>Running store</option><option>Other</option></select></div>
-            <div class="field"><label for="message">Anything you'd like us to know? <span class="optional">(optional)</span></label><textarea id="message" name="message" rows="3" placeholder="Tell us what you'd want to learn from your movement data…"></textarea></div>
-            <button class="button button-primary form-submit" type="submit">Join the waitlist <span aria-hidden="true">↗</span></button>
-            <p class="form-privacy">No spam. Just occasional Underfoot updates.</p>
-            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-          </form>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="scene explode dark" data-gap="0.26" aria-label="The datalogger">
+      <div class="scene-pin">
+        <div class="wrap scene-grid">
+          <div class="scene-copy">
+            <p class="mono">The datalogger</p>
+            <h2>Small enough<br><em>to forget.</em></h2>
+            <p class="lede">The logger straps to your ankle with a velcro band and plugs into the insole with one connector. It records every step to a micro-SD card.</p>
+          </div>
+          <div class="stack" style="aspect-ratio:1038/555">
+            <img src="assets/img/logger-lower.webp" alt="" width="1038" height="555" loading="lazy">
+            <img src="assets/img/logger-inside.webp" alt="" width="1038" height="555" loading="lazy">
+            <img src="assets/img/logger-upper.webp" alt="Exploded view of the datalogger: shell, electronics, battery" width="1038" height="555" loading="lazy">
+            <div class="callouts">
+              <div class="callout" data-at="0.55" style="left:8%;top:12%"><span>Rounded teal shell</span></div>
+              <div class="callout" data-at="0.65" style="left:4%;top:46%"><span>ESP32-S3 with Bluetooth</span></div>
+              <div class="callout" data-at="0.72" style="left:62%;top:40%"><span>Micro-SD logging</span></div>
+              <div class="callout" data-at="0.8" style="left:60%;top:80%"><span>820 mAh battery</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="mono">What you get</p><h2>Data you can<br><em>bring to someone.</em></h2></div>
+          <p>Every step becomes numbers you and your coach, physical therapist or running store can look at together.</p>
+        </div>
+        <div class="tiles">
+          <article class="tile"><span class="mono">01 / Balance</span><div class="viz viz-balance"><i></i><i></i></div><h3>Left–right differences</h3><p>See whether one foot carries more of the load.</p></article>
+          <article class="tile"><span class="mono">02 / Timing</span><div class="viz viz-time"><svg viewBox="0 0 160 96" aria-hidden="true"><rect class="bar" x="8" y="26" width="120" height="16" rx="8"/><rect class="bar b" x="8" y="54" width="96" height="16" rx="8"/></svg></div><h3>Ground contact time</h3><p>How long each foot stays on the ground, step by step.</p></article>
+          <article class="tile"><span class="mono">03 / Forefoot</span><div class="viz viz-toes"><i></i><i></i><i></i><i></i><i></i></div><h3>Toe pressure</h3><p>How load spreads across the ball of the foot at push-off.</p></article>
+          <article class="tile"><span class="mono">04 / Sequence</span><div class="viz viz-path"><svg viewBox="0 0 160 96" aria-hidden="true"><path d="M12 80 C40 82 44 46 74 54 S112 64 150 14" fill="none" stroke="#E07A3F" stroke-width="3" stroke-linecap="round"/></svg></div><h3>Pressure path</h3><p>The route your weight takes from heel to toe.</p></article>
+        </div>
+        <p class="note">Underfoot provides movement and pressure data. It does not diagnose or treat medical conditions.</p>
+      </div>
+    </section>
+
+    <section class="section specs">
+      <div class="wrap">
+        <div class="section-head"><div><p class="mono" style="color:var(--orange)">Specifications</p><h2>The details.</h2></div><p>Prototype specifications. They may change as we move toward launch.</p></div>
+        <div class="spec-grid">
+          <div class="spec reveal"><span class="mono">Sensors</span><strong>7</strong><p>Force-sensitive resistors: 2 heel, 2 midfoot, 3 forefoot</p></div>
+          <div class="spec reveal d1"><span class="mono">Insole</span><strong>≈ 4 mm</strong><p>3 mm gyroid TPU core + 1 mm fabric cover</p></div>
+          <div class="spec reveal d2"><span class="mono">Fit</span><strong>Your footprint</strong><p>Shaped from a barefoot print in clay or on paper</p></div>
+          <div class="spec reveal"><span class="mono">Turnaround</span><strong>Same day</strong><p>≈ 1.5 h print + ≈ 1 h assembly</p></div>
+          <div class="spec reveal d1"><span class="mono">Logger</span><strong>ESP32-S3</strong><p>Bluetooth, micro-SD storage</p></div>
+          <div class="spec reveal d2"><span class="mono">Battery</span><strong>820 mAh</strong><p>Rechargeable LiPo, USB-C</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap paths">
+        <a class="path-card light reveal" href="waitlist.html">
+          <div><span class="mono">For runners</span><h3>Join the waitlist.</h3><p>Be first to get a custom Underfoot insole and see your own steps.</p></div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="path-card dark reveal d1" href="business.html">
+          <div><span class="mono">For clinics &amp; stores</span><h3>Bring it in-house.</h3><p>We make insoles for your customers, or train your staff to make them.</p></div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
       </div>
     </section>
   </main>
-
-  <!-- FOOTER -->
   <footer class="site-footer">
-    <div class="container footer-top">
-      <a class="footer-brand" href="#top">underfoot<span>.</span></a>
-      <p>See how you hit the ground.</p>
-      <a class="footer-email" href="mailto:underfoot-co@proton.me">underfoot-co@proton.me</a>
+    <div class="wrap">
+      <div class="foot-top">
+        <div><a class="foot-brand" href="index.html">underfoot<span>.</span></a><p>See how you hit the ground.</p></div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="index.html">Product</a><a href="business.html">For clinics &amp; stores</a><a href="about.html">About</a>
+          <a href="waitlist.html">Waitlist</a><a href="mailto:underfoot-co@proton.me">underfoot-co@proton.me</a>
+        </nav>
+      </div>
+      <div class="foot-bottom"><span>© Underfoot 2026</span><span>Underfoot provides movement data. It does not diagnose or treat medical conditions.</span><a href="#main">Back to top ↑</a></div>
     </div>
-    <div class="container footer-bottom"><span>© Underfoot 2026</span><span>Movement, made visible.</span><a href="#top">Back to top ↑</a></div>
   </footer>
 </body>
 </html>
