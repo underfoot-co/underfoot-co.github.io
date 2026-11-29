@@ -101,11 +101,11 @@
   function frame() {
     const vh = window.innerHeight;
 
-    seqs.forEach(s => s.draw(reduce ? 0 : progressOf(s.sec)));
+    seqs.forEach(s => s.draw(reduce ? 0 : clamp(progressOf(s.sec) / (s.sec.classList.contains("hero") ? 0.85 : 1))));
 
     if (big && words.length) {
-      const r = big.getBoundingClientRect();
-      const p = clamp((vh * 0.85 - r.top) / (r.height + vh * 0.35));
+      const st = big.closest(".statement");
+      const p = st.offsetHeight > vh * 1.2 ? win(progressOf(st), 0.04, 0.7) : clamp((vh * 0.85 - big.getBoundingClientRect().top) / (big.offsetHeight + vh * 0.35));
       const n = Math.round(p * words.length);
       words.forEach((w, i) => w.classList.toggle("on", i < n));
     }
@@ -143,7 +143,7 @@
     explodes.forEach(sec => {
       const p = ease(win(progressOf(sec), 0.12, 0.7));
       const layers = [...sec.querySelectorAll(".stack img")];
-      const gap = sec.querySelector(".stack").offsetHeight * (+sec.dataset.gap || 0.22);
+      const gap = sec.querySelector(".stack").offsetHeight * Math.min(+sec.dataset.gap || 0.22, innerWidth < 900 ? 0.42 : 9);
       const mid = (layers.length - 1) / 2;
       layers.forEach((img, i) => {
         img.style.transform = `translateY(${((mid - i) * gap * p).toFixed(1)}px)`;
