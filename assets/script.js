@@ -108,7 +108,7 @@
   function frame() {
     const vh = window.innerHeight;
 
-    seqs.forEach(s => s.draw(reduce ? 0 : clamp(progressOf(s.sec) / (s.sec.classList.contains("hero") ? 0.85 : 1))));
+    seqs.forEach(s => { const r = progressOf(s.sec); s.draw(reduce ? 0 : s.sec.classList.contains("hero") ? clamp(r / 0.85) : s.sec.classList.contains("process") ? clamp((r - 0.08) / 0.92) : r); });
 
     if (big && words.length) {
       const st = big.closest(".statement");
@@ -142,7 +142,10 @@
     }
 
     if (process) {
-      const pc = seqs.find(q => q.sec === process), n = pc.n, p = progressOf(process), fr = 1 + pc.map(p) * (n - 1);
+      const raw = progressOf(process), INTRO = 0.08;
+      const intro = 1 - clamp(raw / INTRO); const iv = intro * intro * (3 - 2 * intro);
+      process.querySelector(".scene-pin").style.setProperty("--intro", reduce ? 0 : iv.toFixed(3));
+      const pc = seqs.find(q => q.sec === process), n = pc.n, p = clamp((raw - INTRO) / (1 - INTRO)), fr = 1 + pc.map(p) * (n - 1);
       process.querySelectorAll(".pstep").forEach(d => d.classList.toggle("on", fr >= +d.dataset.from - 0.5 && fr < +d.dataset.to + 0.5));
       process.querySelector(".process-bar").style.setProperty("--p", p.toFixed(3));
     }

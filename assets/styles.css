@@ -111,12 +111,22 @@ p { margin: 0; }
 .readout b { color: var(--paper); font-weight: 600; }
 
 /* process scene */
-.process { height: 600vh; background: var(--paper); }
-.process .scene-pin { flex-direction: column; justify-content: center; gap: 26px; }
+.process { height: 660vh; background: var(--paper); }
+.process .scene-pin { flex-direction: column; justify-content: center; }
 .process-head { text-align: center; }
 .process-head h2 { font-size: clamp(26px, min(4vw, 6.2svh), 54px); color: var(--teal); margin-top: clamp(4px, 1svh, 10px); }
+/* intro: big title first, then it settles above the animation (--intro goes 1 -> 0) */
+.process .scene-pin { --intro: 1; }
+.process .scene-pin { --iscale: .85; --ishift: 19svh; }
+.process-head { position: relative; z-index: 3; transform-origin: 50% 0; transform: translateY(calc(var(--intro) * var(--ishift))) scale(calc(1 + var(--intro) * var(--iscale))); will-change: transform; }
+.process-stage { transform: translateY(calc(var(--intro) * 70svh)) scale(calc(1 - var(--intro) * .08)); opacity: calc(1 - var(--intro) * .85); will-change: transform, opacity; }
+.process .scene-ctrl { opacity: calc(1 - var(--intro)); }
+.same-day { display: inline-flex; align-items: center; gap: 8px; font: 700 clamp(12px, 1.8svh, 15px)/1 var(--text); letter-spacing: .02em; color: #fff; background: var(--orange); padding: 9px 16px 9px 12px; border-radius: 999px; box-shadow: 0 10px 26px -10px rgba(224, 122, 63, .7); }
+.same-day svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.intro-sub { margin: clamp(6px, 1.4svh, 14px) auto 0; max-width: 40ch; color: var(--muted); font-size: clamp(14px, 2.1svh, 18px); opacity: var(--intro); height: calc(var(--intro) * 3.2em); overflow: hidden; }
 .process-head .mono { color: var(--orange); }
-.process-stage { position: relative; width: min(1180px, 94vw, calc((100svh - var(--nav) - 250px) * 16 / 9)); }
+.process .scene-pin { --stage-w: min(1440px, 96vw, calc((100svh - var(--nav) - clamp(150px, 24svh, 210px)) * 16 / 9)); }
+.process-stage { position: relative; width: var(--stage-w); }
 .process-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: #DCDCDA; box-shadow: 0 30px 80px -30px rgba(7, 43, 48, .35); }
 .process-frame canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .process-steps { position: absolute; left: 22px; bottom: 34px; width: min(380px, 44%); height: 1px; }
@@ -369,7 +379,9 @@ p { margin: 0; }
 .scroll-hint svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: hint-bob 1.6s var(--ease) infinite; }
 .scroll-hint svg + svg { margin-top: -18px; }
 @keyframes hint-bob { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(7px); opacity: .55; } }
-.process .scene-pin { padding-bottom: 64px; }
+.process .scene-pin { padding-bottom: 10px; gap: clamp(8px, 1.6svh, 18px); }
+.process .scene-ctrl { left: auto; right: calc((100% - var(--stage-w)) / 2 + 22px); bottom: 40px; transform: translateY(16px); }
+.process .scene-ctrl.show { transform: none; }
 .to-top { position: fixed; right: clamp(16px, 2.4vw, 32px); bottom: clamp(16px, 2.4vw, 32px); z-index: 60; width: 60px; height: 60px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; box-shadow: 0 12px 30px -10px rgba(7, 43, 48, .6), 0 0 0 3px rgba(247, 245, 240, .9); opacity: 0; transform: translateY(16px) scale(.9); pointer-events: none; transition: opacity .3s var(--ease), transform .35s var(--ease), background .2s; }
 .to-top.show { opacity: 1; transform: none; pointer-events: auto; }
 .to-top:hover { background: var(--orange); }
@@ -464,6 +476,8 @@ p { margin: 0; }
   .matrix-card { padding: 16px; }
   .section-head { flex-direction: column; align-items: start; }
   .process-stage { width: 100vw; }
+  .process .scene-pin { --iscale: .12; --ishift: 16svh; --stage-w: 100vw; }
+  .process .scene-ctrl { right: auto; left: 16px; bottom: 16px; }
   .process-frame { border-radius: 0; }
   .process-steps { position: relative; left: auto; bottom: auto; width: 92vw; height: 150px; margin: 16px auto 0; }
   .pstep { top: 0; bottom: auto; }
