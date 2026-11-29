@@ -498,3 +498,37 @@ p { margin: 0; }
   .scroll-cue i { animation: none; }
   .scroll-hint svg { animation: none; }
 }
+
+/* ---------- phone layout (<= 600px) ---------- */
+.dock { display: none; }
+@media (max-width: 600px) {
+  .dock { display: flex; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 70; gap: 10px; padding: 8px; border-radius: 999px; background: rgba(247, 245, 240, .9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: 0 14px 34px -14px rgba(7, 43, 48, .55), inset 0 0 0 1px rgba(15, 92, 99, .1); transform: translateY(140%); transition: transform .45s var(--ease); }
+  .dock.show { transform: none; }
+  .dock-cta { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; height: 48px; border-radius: 999px; background: var(--orange); color: #fff; font: 700 16px var(--text); text-decoration: none; }
+  .dock-top { width: 48px; height: 48px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; flex: none; }
+  .dock-top svg { width: 22px; height: 22px; fill: none; stroke: var(--paper); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  .to-top { display: none; }
+  .scroll-hint.page { display: none; }
+  body.dock-on .scroll-hint { display: none; }
+  body.dock-on .scene-ctrl { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  #signup { scroll-margin-top: calc(var(--nav) + 12px); }
+  body.dock-on .process .scene-ctrl { bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .site-footer { padding-bottom: 96px; }
+
+  /* hero: bigger animation */
+  .hero h1 { font-size: clamp(38px, 11vw, 46px); }
+  .hero-visual canvas { width: 120%; margin-left: -10%; }
+
+  /* mission: fill the screen */
+  .statement p.big { font-size: clamp(28px, 8.6vw, 38px); max-width: 16ch; }
+
+  /* making-of: taller frame (cropped to the subject), caption below */
+  .process-frame { aspect-ratio: 5 / 4; }
+  .process-steps { height: 128px; margin-top: 12px; }
+  .pstep h3 { font-size: 19px; }
+  .pstep p { font-size: 14px; }
+
+  /* datalogger: larger exploded view */
+  .explode.dark .stack { width: 86vw; margin: 30vw auto 0; }
+  .explode.dark .callout span { font-size: 10.5px; }
+}

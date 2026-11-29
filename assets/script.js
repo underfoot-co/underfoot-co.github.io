@@ -60,6 +60,23 @@
       for (let c = 0; c < 4; c++) next();
     };
     const near = i => { for (let d = 0; d < n; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
+    s.cover = "fit" in cv.dataset;
+    s.fit = () => {
+      if (!s.cover) return;
+      const phone = window.matchMedia("(max-width: 600px)").matches;
+      const W = phone ? 1000 : 1120, H = phone ? 800 : 630;
+      if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; s.lastKey = null; }
+    };
+    s.fit();
+    window.addEventListener("resize", () => { s.fit(); onScroll(); });
+    const blit = (im, alpha) => {
+      ctx.globalAlpha = alpha;
+      if (!s.cover) { ctx.drawImage(im, 0, 0, cv.width, cv.height); return; }
+      const ir = im.naturalWidth / im.naturalHeight, cr = cv.width / cv.height;
+      let sw = im.naturalWidth, sh = im.naturalHeight, sx = 0, sy = 0;
+      if (ir > cr) { sw = sh * cr; sx = (im.naturalWidth - sw) / 2; } else { sh = sw / cr; sy = (im.naturalHeight - sh) / 2; }
+      ctx.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height);
+    };
     s.draw = p => {
       const f = clamp(s.map(clamp(p))) * (n - 1), i = Math.floor(f), a = f - i;
       const key = Math.round(f * 8);
@@ -67,8 +84,8 @@
       const j = imgs[i] ? i : near(i);
       if (j < 0) return;
       ctx.clearRect(0, 0, cv.width, cv.height);
-      ctx.globalAlpha = 1; ctx.drawImage(imgs[j], 0, 0, cv.width, cv.height);
-      if (j === i && a > 0.04 && imgs[i + 1]) { ctx.globalAlpha = a; ctx.drawImage(imgs[i + 1], 0, 0, cv.width, cv.height); }
+      blit(imgs[j], 1);
+      if (j === i && a > 0.04 && imgs[i + 1]) blit(imgs[i + 1], a);
       ctx.globalAlpha = 1;
       s.last = j;
     };
@@ -214,6 +231,13 @@
     document.body.appendChild(pageHint);
   }
   const toTop = document.querySelector(".to-top");
+  const dock = document.createElement("div");
+  dock.className = "dock";
+  const onBiz = /business\.html$/.test(location.pathname), onWait = /waitlist\.html$/.test(location.pathname);
+  const dockHref = onBiz || onWait ? "#signup" : "waitlist.html";
+  const dockLabel = onBiz ? "Request a demo" : onWait ? "Get on the list" : "Join the waitlist";
+  dock.innerHTML = `<a class="dock-cta" href="${dockHref}">${dockLabel} <span aria-hidden="true">↗</span></a><a class="dock-top" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>`;
+  document.body.appendChild(dock);
   function ctrls() {
     const top = navH() + 2;
     pinned.forEach(({ sec, box }) => {
@@ -227,6 +251,10 @@
     });
     if (pageHint) pageHint.classList.toggle("show", window.scrollY < 60 && document.documentElement.scrollHeight > window.innerHeight * 1.25);
     if (toTop) toTop.classList.toggle("show", window.scrollY > window.innerHeight * 1.2);
+    const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 140;
+    const dockOn = window.scrollY > window.innerHeight * (document.querySelector(".hero.scene") ? 1.4 : 0.5) && !nearEnd;
+    dock.classList.toggle("show", dockOn);
+    document.body.classList.toggle("dock-on", dockOn);
   }
 
   let ticking = false;
