@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,800,60,1;1,9..144,800,60,1&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=5">
-  <script src="assets/script.js?v=5" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=6">
+  <script src="assets/script.js?v=6" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
   </header>
   <main id="main">
 
-    <section class="hero scene" aria-label="Underfoot">
+    <section class="hero scene" data-play="6" aria-label="Underfoot">
       <div class="hero-pin">
         <div class="wrap hero-inner">
           <div class="hero-copy">
@@ -56,14 +56,14 @@
       </div>
     </section>
 
-    <section class="statement">
+    <section class="statement" data-play="3.5">
       <div class="wrap">
         <p class="mono">Why Underfoot</p>
         <p class="big">Many running injuries come down to how you move. Underfoot shows you exactly where your weight lands.</p>
       </div>
     </section>
 
-    <section class="scene pressure" id="how" aria-label="How a step is measured">
+    <section class="scene pressure" data-play="7" id="how" aria-label="How a step is measured">
       <div class="scene-pin">
         <div class="wrap scene-grid">
           <div class="scene-copy">
@@ -109,7 +109,7 @@
       </div>
     </section>
 
-    <section class="scene process" aria-label="How an Underfoot insole is made">
+    <section class="scene process" data-play="22" aria-label="How an Underfoot insole is made">
       <div class="scene-pin">
         <div class="process-head wrap">
           <p class="mono">Made from your footprint</p>
@@ -117,7 +117,7 @@
         </div>
         <div class="process-stage">
           <div class="process-frame">
-            <canvas class="seq" data-seq="assets/seq/process-v2/p_###.webp" data-n="109" width="1120" height="630" role="img" aria-label="A clay footprint dissolves into filament, a Core One prints the gyroid insole, and the sensors, wires and cover assemble onto it"></canvas>
+            <canvas class="seq" data-seq="assets/seq/process-v2/p_###.webp" data-n="109" data-slow="46-71:2.6" width="1120" height="630" role="img" aria-label="A clay footprint dissolves into filament, a Core One prints the gyroid insole, and the sensors, wires and cover assemble onto it"></canvas>
             <div class="process-bar"><b></b><i style="left:17.59%"></i><i style="left:41.67%"></i><i style="left:65.74%"></i><i style="left:75.00%"></i></div>
           </div>
           <div class="process-steps">
@@ -131,7 +131,7 @@
       </div>
     </section>
 
-    <section class="scene explode dark" data-gap="0.62" aria-label="The datalogger">
+    <section class="scene explode dark" data-play="4.5" data-gap="0.62" aria-label="The datalogger">
       <div class="scene-pin">
         <div class="wrap scene-grid">
           <div class="scene-copy">
@@ -233,5 +233,6 @@
       <div class="foot-bottom"><span>© Underfoot 2026</span><span>Underfoot provides movement data. It does not diagnose or treat medical conditions.</span><a href="#main">Back to top ↑</a></div>
     </div>
   </footer>
+  <a class="to-top" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </body>
 </html>
