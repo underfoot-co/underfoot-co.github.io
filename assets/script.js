@@ -148,7 +148,10 @@
       layers.forEach((img, i) => {
         img.style.transform = `translateY(${((mid - i) * gap * p).toFixed(1)}px)`;
       });
-      sec.querySelectorAll(".callout").forEach(c => c.classList.toggle("on", p > (+c.dataset.at || 0.6)));
+      sec.querySelectorAll(".callout").forEach(c => {
+        c.classList.toggle("on", p > (+c.dataset.at || 0.6));
+        if (c.dataset.layer !== undefined) c.style.transform = `translateY(${((mid - +c.dataset.layer) * gap * p).toFixed(1)}px)`;
+      });
     });
   }
 
