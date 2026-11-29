@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,800,60,1;1,9..144,800,60,1&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=6">
-  <script src="assets/script.js?v=6" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=10">
+  <script src="assets/script.js?v=10" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -35,7 +35,7 @@
   </header>
   <main id="main">
 
-    <section class="hero scene" data-play="6" aria-label="Underfoot">
+    <section class="hero scene" data-hint aria-label="Underfoot">
       <div class="hero-pin">
         <div class="wrap hero-inner">
           <div class="hero-copy">
@@ -56,14 +56,14 @@
       </div>
     </section>
 
-    <section class="statement" data-play="3.5">
+    <section class="statement" data-hint>
       <div class="wrap">
         <p class="mono">Why Underfoot</p>
         <p class="big">Many running injuries come down to how you move. Underfoot shows you exactly where your weight lands.</p>
       </div>
     </section>
 
-    <section class="scene pressure" data-play="7" id="how" aria-label="How a step is measured">
+    <section class="scene pressure" data-hint id="how" aria-label="How a step is measured">
       <div class="scene-pin">
         <div class="wrap scene-grid">
           <div class="scene-copy">
@@ -131,13 +131,13 @@
       </div>
     </section>
 
-    <section class="scene explode dark" data-play="4.5" data-gap="0.62" aria-label="The datalogger">
+    <section class="scene explode dark" data-hint data-gap="0.62" aria-label="The datalogger">
       <div class="scene-pin">
         <div class="wrap scene-grid">
           <div class="scene-copy">
             <p class="mono">The datalogger</p>
             <h2>Small enough<br><em>to forget.</em></h2>
-            <p class="lede">The logger straps to your ankle with a velcro band and plugs into the insole with one connector. It records every step to a micro-SD card.</p>
+            <p class="lede">The logger straps to your ankle with a velcro band and plugs into the insole with one connector. It records every step to a micro-SD card. Designed with our product adviser, an MIT alum.</p>
           </div>
           <div class="stack" style="aspect-ratio:1038/555">
             <img src="assets/img/logger-lower.webp" alt="" width="1038" height="555" loading="lazy">
@@ -161,19 +161,35 @@
             <p class="mono">Where it stands</p>
             <h2>Already built.<br><em>Not just a render.</em></h2>
           </div>
-          <p class="lede">Everything above is modeled on a working prototype. Here it is on the bench.</p>
+          <p class="lede">Everything above is modeled on real hardware. Here it is, photographed on the bench.</p>
         </div>
         <ul class="proto-status">
-          <li>Insole v2 printed and wired</li>
-          <li>Logger records every step to micro-SD</li>
-          <li class="next">Next: smaller electronics</li>
+          <li>6-sensor study insole + logger</li>
+          <li>New ESP32-S3 logger</li>
+          <li class="next">7-sensor insole: in development</li>
         </ul>
-        <div class="proto-grid">
-          <figure class="proto-card reveal"><div class="ph"><img src="assets/img/proto/insole-printed.webp" alt="Printed: Gyroid TPU with a channel for every wire." width="560" height="560" loading="lazy"></div><figcaption><span class="mono">01</span><strong>Printed</strong><span>Gyroid TPU with a channel for every wire.</span></figcaption></figure>
-          <figure class="proto-card reveal"><div class="ph"><img src="assets/img/proto/insole-sensors.webp" alt="Sensors seated: Each sensor sits flush in its pad." width="560" height="560" loading="lazy"></div><figcaption><span class="mono">02</span><strong>Sensors seated</strong><span>Each sensor sits flush in its pad.</span></figcaption></figure>
-          <figure class="proto-card reveal"><div class="ph"><img src="assets/img/proto/insole-wired.webp" alt="Wired: Seven sensors to one connector." width="560" height="560" loading="lazy"></div><figcaption><span class="mono">03</span><strong>Wired</strong><span>Seven sensors to one connector.</span></figcaption></figure>
-          <figure class="proto-card reveal"><div class="ph"><img src="assets/img/proto/logger-board.webp" alt="Logger board: ESP32-S3 + micro-SD, hand-soldered." width="560" height="560" loading="lazy"></div><figcaption><span class="mono">04</span><strong>Logger board</strong><span>ESP32-S3 + micro-SD, hand-soldered.</span></figcaption></figure>
-          <figure class="proto-card reveal"><div class="ph"><img src="assets/img/proto/logger-case.webp" alt="In its case: Printed shell, 820 mAh battery." width="560" height="560" loading="lazy"></div><figcaption><span class="mono">05</span><strong>In its case</strong><span>Printed shell, 820 mAh battery.</span></figcaption></figure>
+        <div class="proto-row">
+          <figure class="proto-shot reveal" style="--ar:.75">
+            <div class="ph"><img src="assets/img/proto/systems-m.webp" alt="Side by side: the 6-sensor study insole with its Arduino Nano logger, and the 7-sensor insole in development next to the new ESP32-S3 logger, with a quarter for scale" width="900" height="1200" loading="lazy">
+              <span class="tag" style="left:5%">6 · Study</span><span class="tag next" style="right:5%">7 · Next</span></div>
+            <figcaption><strong>Then and next</strong><span>The 6-sensor study insole and its logger, beside the 7-sensor insole in development and the new logger.</span></figcaption>
+          </figure>
+          <figure class="proto-shot reveal" style="--ar:1.384">
+            <div class="ph"><img src="assets/img/proto/loggers-m.webp" alt="The old Arduino Nano logger next to the new ESP32-S3 logger, with a quarter between them for scale" width="1200" height="867" loading="lazy"></div>
+            <figcaption><strong>Logger, before and after</strong><span>Same quarter for scale. Everything now fits in one small printed case.</span></figcaption>
+          </figure>
+          <figure class="proto-shot reveal" style="--ar:1.162">
+            <div class="ph"><img src="assets/img/proto/logger-new-m.webp" alt="The new logger with its lid off: ESP32-S3 board, micro-SD reader and wiring inside a blue printed case" width="803" height="691" loading="lazy"></div>
+            <figcaption><strong>The new logger, open</strong><span>ESP32-S3 SuperMini and micro-SD reader on perfboard, with an 820 mAh battery underneath.</span></figcaption>
+          </figure>
+        </div>
+        <div class="advisers">
+          <p class="mono">Advisers</p>
+          <div class="adv-grid">
+            <div class="reveal"><span class="mono">Product adviser</span><strong>MIT alum</strong><p>New logger</p></div>
+            <div class="reveal"><span class="mono">Design adviser</span><strong>Nick, co-founder of Good Times Running Co.</strong><p>7-sensor layout</p></div>
+            <div class="reveal"><span class="mono">Design adviser</span><strong>Varsity cross-country coach, The Village School</strong><p>7-sensor layout</p></div>
+          </div>
         </div>
       </div>
     </section>

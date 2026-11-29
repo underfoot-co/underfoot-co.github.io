@@ -194,6 +194,22 @@
     });
     return { sec, box };
   });
+  /* ---------- "scroll" hints: on the scroll-driven scenes, and at the top of every page ---------- */
+  const hintHTML = '<span class="mono">Scroll</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  const hints = [...document.querySelectorAll("section[data-hint]")].map(sec => {
+    const host = sec.querySelector(".hero-pin, .scene-pin") || sec.querySelector(":scope > .wrap");
+    const el = document.createElement("div");
+    el.className = "scroll-hint" + (sec.matches(".hero, .pressure, .explode.dark") ? " on-dark" : "");
+    el.setAttribute("aria-hidden", "true"); el.innerHTML = hintHTML;
+    host.appendChild(el);
+    return { sec, el };
+  });
+  let pageHint = null;
+  if (!document.querySelector("section[data-hint]")) {
+    pageHint = document.createElement("div");
+    pageHint.className = "scroll-hint page"; pageHint.setAttribute("aria-hidden", "true"); pageHint.innerHTML = hintHTML;
+    document.body.appendChild(pageHint);
+  }
   const toTop = document.querySelector(".to-top");
   function ctrls() {
     const top = navH() + 2;
@@ -202,6 +218,11 @@
       const p = progressOf(sec);
       box.classList.toggle("show", r.top <= top && r.bottom >= window.innerHeight - 2 && p < 0.96);
     });
+    hints.forEach(({ sec, el }) => {
+      const r = sec.getBoundingClientRect();
+      el.classList.toggle("show", r.top <= top && r.bottom >= window.innerHeight - 2 && progressOf(sec) < 0.9);
+    });
+    if (pageHint) pageHint.classList.toggle("show", window.scrollY < 60 && document.documentElement.scrollHeight > window.innerHeight * 1.25);
     if (toTop) toTop.classList.toggle("show", window.scrollY > window.innerHeight * 1.2);
   }
 
