@@ -135,7 +135,7 @@
     }
 
     if (process) {
-      const p = progressOf(process), fr = 1 + p * 95;
+      const n = +process.querySelector("canvas.seq").dataset.n, p = progressOf(process), fr = 1 + p * (n - 1);
       process.querySelectorAll(".pstep").forEach(d => d.classList.toggle("on", fr >= +d.dataset.from - 0.5 && fr < +d.dataset.to + 0.5));
       process.querySelector(".process-bar").style.setProperty("--p", p.toFixed(3));
     }
@@ -148,7 +148,10 @@
       layers.forEach((img, i) => {
         img.style.transform = `translateY(${((mid - i) * gap * p).toFixed(1)}px)`;
       });
-      sec.querySelectorAll(".callout").forEach(c => c.classList.toggle("on", p > (+c.dataset.at || 0.6)));
+      sec.querySelectorAll(".callout").forEach(c => {
+        c.classList.toggle("on", p > (+c.dataset.at || 0.6));
+        if (c.dataset.layer !== undefined) c.style.transform = `translateY(${((mid - +c.dataset.layer) * gap * p).toFixed(1)}px)`;
+      });
     });
   }
 

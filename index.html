@@ -116,21 +116,21 @@
         </div>
         <div class="process-stage">
           <div class="process-frame">
-            <canvas class="seq" data-seq="assets/seq/process/p_###.webp" data-n="96" width="1120" height="630" role="img" aria-label="A clay footprint dissolves into filament, a Core One prints the gyroid insole, and the sensors, wires and cover assemble onto it"></canvas>
-            <div class="process-bar"><b></b><i style="left:12.63%"></i><i style="left:37.89%"></i><i style="left:61.05%"></i><i style="left:71.58%"></i></div>
+            <canvas class="seq" data-seq="assets/seq/process/p_###.webp" data-n="109" width="1120" height="630" role="img" aria-label="A clay footprint dissolves into filament, a Core One prints the gyroid insole, and the sensors, wires and cover assemble onto it"></canvas>
+            <div class="process-bar"><b></b><i style="left:17.59%"></i><i style="left:41.67%"></i><i style="left:65.74%"></i><i style="left:75.00%"></i></div>
           </div>
           <div class="process-steps">
-            <div class="pstep" data-from="1" data-to="12"><span class="mono">01</span><h3>Your footprint, in clay</h3><p>Step barefoot into clay. That print, not a shoe size, becomes the shape of your insole.</p></div>
-            <div class="pstep" data-from="13" data-to="36"><span class="mono">02</span><h3>Turned into filament</h3><p>Your print becomes the plan for one insole. No generic sizes, no foam blanks.</p></div>
-            <div class="pstep" data-from="37" data-to="58"><span class="mono">03</span><h3>Printed in flexible TPU</h3><p>An open gyroid lattice with a channel for every wire, printed in about an hour and a half.</p></div>
-            <div class="pstep" data-from="59" data-to="68"><span class="mono">04</span><h3>Out comes your insole</h3><p>Flexible, light, and shaped to one foot only: yours.</p></div>
-            <div class="pstep" data-from="69" data-to="96"><span class="mono">05</span><h3>Sensors in, cover on</h3><p>Seven sensors drop into their pads, the wires run through the channels, and a fabric cover goes on top. About 4 mm thick in total.</p></div>
+            <div class="pstep" data-from="1" data-to="19"><span class="mono">01</span><h3>Your footprint, in clay</h3><p>Step barefoot into clay. That print, not a shoe size, becomes the shape of your insole.</p></div>
+            <div class="pstep" data-from="20" data-to="45"><span class="mono">02</span><h3>Turned into filament</h3><p>Your print becomes the plan for one insole. No generic sizes, no foam blanks.</p></div>
+            <div class="pstep" data-from="46" data-to="71"><span class="mono">03</span><h3>Printed layer by layer</h3><p>Flexible TPU, sliced into 0.2 mm layers: an open gyroid lattice with a channel for every wire.</p></div>
+            <div class="pstep" data-from="72" data-to="81"><span class="mono">04</span><h3>Out comes your insole</h3><p>Flexible, light, and shaped to one foot only: yours.</p></div>
+            <div class="pstep" data-from="82" data-to="109"><span class="mono">05</span><h3>Sensors in, cover on</h3><p>Seven sensors drop into their pads, the wires run through the channels, and a fabric cover goes on top. About 4 mm thick in total.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="scene explode dark" data-gap="0.26" aria-label="The datalogger">
+    <section class="scene explode dark" data-gap="0.62" aria-label="The datalogger">
       <div class="scene-pin">
         <div class="wrap scene-grid">
           <div class="scene-copy">
@@ -143,12 +143,36 @@
             <img src="assets/img/logger-inside.webp" alt="" width="1038" height="555" loading="lazy">
             <img src="assets/img/logger-upper.webp" alt="Exploded view of the datalogger: shell, electronics, battery" width="1038" height="555" loading="lazy">
             <div class="callouts">
-              <div class="callout" data-at="0.55" style="left:8%;top:12%"><span>Rounded teal shell</span></div>
-              <div class="callout" data-at="0.65" style="left:4%;top:46%"><span>ESP32-S3 with Bluetooth</span></div>
-              <div class="callout" data-at="0.72" style="left:62%;top:40%"><span>Micro-SD logging</span></div>
-              <div class="callout" data-at="0.8" style="left:60%;top:80%"><span>820 mAh battery</span></div>
+              <div class="callout" data-at="0.55" data-layer="2" style="left:2%;top:30%"><span>Rounded teal shell</span></div>
+              <div class="callout" data-at="0.62" data-layer="1" style="left:0%;top:50%"><span>ESP32-S3 with Bluetooth</span></div>
+              <div class="callout" data-at="0.68" data-layer="1" style="left:64%;top:44%"><span>Micro-SD logging</span></div>
+              <div class="callout" data-at="0.75" data-layer="0" style="left:66%;top:70%"><span>820 mAh battery</span></div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section proto">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="mono">Where it stands</p>
+            <h2>Already built.<br><em>Not just a render.</em></h2>
+          </div>
+          <p class="lede">Everything above is modeled on a working prototype. Here it is on the bench.</p>
+        </div>
+        <ul class="proto-status">
+          <li>Insole v2 printed and wired</li>
+          <li>Logger records every step to micro-SD</li>
+          <li class="next">Next: smaller electronics</li>
+        </ul>
+        <div class="proto-grid">
+          <figure class="proto-tile reveal wide"><img src="assets/img/proto/insole-wired.webp" alt="Insole v2, wired: Seven force sensors, each wired through its own channel to one connector at the heel." width="666" height="260" loading="lazy"><figcaption><strong>Insole v2, wired</strong><span>Seven force sensors, each wired through its own channel to one connector at the heel.</span></figcaption></figure>
+          <figure class="proto-tile reveal "><img src="assets/img/proto/insole-printed.webp" alt="Printed in TPU: Gyroid lattice with a channel for every wire." width="1024" height="768" loading="lazy"><figcaption><strong>Printed in TPU</strong><span>Gyroid lattice with a channel for every wire.</span></figcaption></figure>
+          <figure class="proto-tile reveal "><img src="assets/img/proto/insole-sensors.webp" alt="Sensors seated: Each sensor sits flush in its own pad." width="1024" height="768" loading="lazy"><figcaption><strong>Sensors seated</strong><span>Each sensor sits flush in its own pad.</span></figcaption></figure>
+          <figure class="proto-tile reveal "><img src="assets/img/proto/logger-board.webp" alt="Logger board: ESP32-S3 SuperMini and a micro-SD reader, hand-soldered on a 30 × 70 mm perfboard." width="1024" height="768" loading="lazy"><figcaption><strong>Logger board</strong><span>ESP32-S3 SuperMini and a micro-SD reader, hand-soldered on a 30 × 70 mm perfboard.</span></figcaption></figure>
+          <figure class="proto-tile reveal "><img src="assets/img/proto/logger-case.webp" alt="In its case: 3D-printed shell with an 820 mAh battery underneath." width="1100" height="825" loading="lazy"><figcaption><strong>In its case</strong><span>3D-printed shell with an 820 mAh battery underneath.</span></figcaption></figure>
         </div>
       </div>
     </section>
