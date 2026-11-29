@@ -61,7 +61,7 @@
     };
     const near = i => { for (let d = 0; d < n; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
     s.draw = p => {
-      const f = clamp(p) * (n - 1), i = Math.floor(f), a = f - i;
+      const f = clamp(s.map(clamp(p))) * (n - 1), i = Math.floor(f), a = f - i;
       const key = Math.round(f * 8);
       if (key === s.lastKey) return; s.lastKey = key;
       const j = imgs[i] ? i : near(i);
@@ -72,6 +72,13 @@
       ctx.globalAlpha = 1;
       s.last = j;
     };
+    // data-slow="a-b:w" gives frames a..b w times the scroll of the others
+    s.map = p => p;
+    if (cv.dataset.slow) {
+      const [rg, w] = cv.dataset.slow.split(":"); const [a, b] = rg.split("-").map(x => +x - 1); const W = +w;
+      const total = (n - 1) + (b - a) * (W - 1), cut1 = a / total, cut2 = (a + (b - a) * W) / total;
+      s.map = p => p < cut1 ? p * total / (n - 1) : p < cut2 ? (a + (p * total - a) / W) / (n - 1) : (p * total - (b - a) * (W - 1)) / (n - 1);
+    }
     if ("eager" in cv.dataset) s.load();
     return s;
   });
@@ -135,7 +142,7 @@
     }
 
     if (process) {
-      const n = +process.querySelector("canvas.seq").dataset.n, p = progressOf(process), fr = 1 + p * (n - 1);
+      const pc = seqs.find(q => q.sec === process), n = pc.n, p = progressOf(process), fr = 1 + pc.map(p) * (n - 1);
       process.querySelectorAll(".pstep").forEach(d => d.classList.toggle("on", fr >= +d.dataset.from - 0.5 && fr < +d.dataset.to + 0.5));
       process.querySelector(".process-bar").style.setProperty("--p", p.toFixed(3));
     }
@@ -155,11 +162,54 @@
     });
   }
 
+
+  /* ---------- play / skip chips on every pinned animation ---------- */
+  const navH = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav")) || 92;
+  let player = null;
+  const stopPlay = () => { if (player) { cancelAnimationFrame(player.raf); player.btn.classList.remove("playing"); player.btn.innerHTML = player.label; player = null; } };
+  ["wheel", "touchstart", "keydown"].forEach(ev => window.addEventListener(ev, e => { if (player && !(e.target.closest && e.target.closest(".scene-ctrl"))) stopPlay(); }, { passive: true }));
+  const pinned = [...document.querySelectorAll("section[data-play]")].map(sec => {
+    const host = sec.querySelector(".hero-pin, .scene-pin") || sec.querySelector(":scope > .wrap");
+    const box = document.createElement("div");
+    box.className = "scene-ctrl" + (sec.matches(".hero, .pressure, .explode.dark") ? " on-dark" : "");
+    box.innerHTML = '<button type="button" class="ctrl-play"><span aria-hidden="true">▶</span> Play</button><button type="button" class="ctrl-skip">Skip animation <span aria-hidden="true">↓</span></button>';
+    host.appendChild(box);
+    const endY = () => sec.offsetTop + sec.offsetHeight - window.innerHeight + 1;
+    const play = box.querySelector(".ctrl-play"), skip = box.querySelector(".ctrl-skip");
+    const label = play.innerHTML;
+    skip.addEventListener("click", () => { stopPlay(); window.scrollTo({ top: sec.offsetTop + sec.offsetHeight - navH() + 2, behavior: "instant" }); });
+    play.addEventListener("click", () => {
+      if (player && player.btn === play) { stopPlay(); return; }
+      stopPlay();
+      const y0 = window.scrollY, y1 = endY(), dur = (+sec.dataset.play || 5) * 1000 * Math.max(0.15, (y1 - y0) / Math.max(1, y1 - sec.offsetTop));
+      const t0 = performance.now();
+      player = { btn: play, label, raf: 0 };
+      play.classList.add("playing"); play.innerHTML = '<span aria-hidden="true">❚❚</span> Pause';
+      const step = t => {
+        const u = Math.min(1, (t - t0) / dur);
+        window.scrollTo({ top: y0 + (y1 - y0) * u, behavior: "instant" });
+        if (u < 1 && player) player.raf = requestAnimationFrame(step); else stopPlay();
+      };
+      player.raf = requestAnimationFrame(step);
+    });
+    return { sec, box };
+  });
+  const toTop = document.querySelector(".to-top");
+  function ctrls() {
+    const top = navH() + 2;
+    pinned.forEach(({ sec, box }) => {
+      const r = sec.getBoundingClientRect();
+      const p = progressOf(sec);
+      box.classList.toggle("show", r.top <= top && r.bottom >= window.innerHeight - 2 && p < 0.96);
+    });
+    if (toTop) toTop.classList.toggle("show", window.scrollY > window.innerHeight * 1.2);
+  }
+
   let ticking = false;
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ticking = false; }); } };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { frame(); ctrls(); ticking = false; }); } };
   window.addEventListener("scroll", onScroll, { passive: true });
   window.addEventListener("resize", onScroll);
-  frame();
+  frame(); ctrls();
 
   /* ---------- forms (Formspree, async) ---------- */
   document.querySelectorAll("form[data-formspree]").forEach(form => {
