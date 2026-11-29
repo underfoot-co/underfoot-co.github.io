@@ -380,6 +380,13 @@ p { margin: 0; }
 .proto-shot:hover img { transform: scale(1.03); }
 .proto-shot .tag { position: absolute; top: 10px; font: 600 10px var(--mono, "JetBrains Mono", monospace); letter-spacing: .06em; text-transform: uppercase; background: var(--teal); color: var(--paper); padding: 5px 8px; border-radius: 999px; white-space: nowrap; }
 .proto-shot .tag.next { background: var(--orange); }
+.advisers { margin-top: 34px; }
+.advisers > .mono { color: var(--orange); margin-bottom: 12px; }
+.adv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.adv-grid > div { background: var(--tint); border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; border-left: 3px solid var(--teal); }
+.adv-grid .mono { color: var(--orange); font-size: 11px; }
+.adv-grid strong { font: 800 19px/1.25 var(--heading); color: var(--teal); font-variation-settings: "SOFT" 60, "WONK" 1; }
+.adv-grid p { font-size: 14px; color: var(--muted); }
 .credits { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
 .credits > div { display: flex; gap: 14px; align-items: baseline; padding: 16px 20px; border-radius: 16px; background: var(--tint); }
 .credits .mono { color: var(--orange); white-space: nowrap; font-size: 11px; }
@@ -448,7 +455,7 @@ p { margin: 0; }
 @media (max-width: 560px) {
   .tiles, .spec-grid, .row2 { grid-template-columns: 1fr; }
   .proto-row { grid-template-columns: 1fr; }
-  .credits { grid-template-columns: 1fr; }
+  .credits, .adv-grid { grid-template-columns: 1fr; }
   .credits > div { flex-direction: column; gap: 4px; }
   .proto-row .proto-shot:first-child { grid-row: auto; }
 }
