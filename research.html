@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F7F5F0">
+  <title>Research — Underfoot</title>
+  <meta name="description" content="Can a six-sensor insole tell gaits apart? Methods, design and results from the study behind Underfoot.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Research — Underfoot">
+  <meta property="og:description" content="Can a six-sensor insole tell gaits apart? Methods, design and results from the study behind Underfoot.">
+  <meta property="og:image" content="https://underfoot-co.github.io/assets/underfoot-og.png">
+  <meta property="og:url" content="https://underfoot-co.github.io/research.html">
+  <link rel="icon" href="assets/underfoot-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,800,60,1;1,9..144,800,60,1&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=5">
+  <script src="assets/script.js?v=5" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="index.html" aria-label="Underfoot home"><img src="assets/underfoot-logo.svg" alt="Underfoot" width="974" height="380"></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><span></span><span></span></button>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="index.html">Product</a>
+        <a href="business.html">For clinics &amp; stores</a>
+        <a href="research.html" aria-current="page">Research</a>
+        <a href="about.html">About</a>
+        <a class="btn btn-teal" href="waitlist.html">Join the waitlist</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+
+    <section class="page-hero research-hero">
+      <div class="wrap">
+        <p class="mono">Research</p>
+        <h1>Can a few sensors<br><em>tell gaits apart?</em></h1>
+        <p class="lede">Before Underfoot was a product, it was a study: could an insole with just six pressure sensors tell standard walking apart from four abnormal gaits, without being told which was which?</p>
+        <div class="stat-row">
+          <div><b>170<span>/177</span></b><span>steps sorted into the right group</span></div>
+          <div><b>0.908</b><span>Adjusted Rand Index (1.0 is perfect)</span></div>
+          <div><b>5</b><span>gaits recorded</span></div>
+          <div><b>6</b><span>sensors, sampled about 24 times a second</span></div>
+        </div>
+        <p class="paper-ref"><span class="mono">Paper</span> Gait Classification with Unsupervised k-means Clustering using Temporal and Spatial Characteristics of Plantar Pressure · Christopher Wang · August 2026</p>
+        <p class="note">This study used the earlier six-sensor prototype with an Arduino Nano. The current Underfoot design adds a seventh sensor and a smaller ESP32-S3 logger.</p>
+      </div>
+    </section>
+
+    <section class="section r-principles">
+      <div class="wrap">
+        <div class="section-head"><div><p class="mono">Design rules</p><h2>Three rules for<br><em>every version.</em></h2></div></div>
+        <div class="rules">
+          <div class="reveal"><span class="mono">01</span><h3>Non-invasive</h3><p>Thin enough that you forget it's there and walk the way you normally do.</p></div>
+          <div class="reveal"><span class="mono">02</span><h3>Easy in, easy out</h3><p>Slides into a normal shoe and comes back out without tools.</p></div>
+          <div class="reveal"><span class="mono">03</span><h3>No clutter</h3><p>No tangle of wires or bulky boards hanging off the foot.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section r-evo">
+      <div class="wrap">
+        <div class="section-head"><div><p class="mono">Methods · Insole design</p><h2>How the insole<br><em>got here.</em></h2></div>
+          <p>Each version fixed a problem the last one exposed.</p></div>
+        <div class="evo-list">
+          <article class="evo reveal">
+            <div class="evo-img"><img src="assets/img/research/v1-data.webp" alt="Three sensors weren't enough" width="1100" height="573" loading="lazy"></div>
+            <div class="evo-txt"><span class="mono">V1</span><h3>Three sensors weren't enough</h3><p>The first insole put sensors where a worn foam insole showed the most wear: the heel and the first and fifth metatarsals. Walking forwards, walking backwards and duck-walking looked different from the outside, but almost identical in the data.</p></div>
+          </article>
+          <article class="evo reveal">
+            <div class="evo-img"><img src="assets/img/research/seven-sensor-draft.webp" alt="Seven sensors, fourteen wires" width="1100" height="412" loading="lazy"></div>
+            <div class="evo-txt"><span class="mono">Draft</span><h3>Seven sensors, fourteen wires</h3><p>Adding sensors at the 2nd and 4th metatarsals and along both arches would capture more, but two wires per sensor made the routing too messy for a thin, flexible insole.</p></div>
+          </article>
+          <article class="evo reveal">
+            <div class="evo-img"><img src="assets/img/research/wire-channels.webp" alt="Six sensors, seven wires" width="330" height="708" loading="lazy"></div>
+            <div class="evo-txt"><span class="mono">V3</span><h3>Six sensors, seven wires</h3><p>Each sensor still needs its own signal wire, but the 5 V side can be shared. Splicing the 5 V wires in a Y cut twelve wires down to seven, running in two main channels that branch like river tributaries.</p></div>
+          </article>
+          <article class="evo reveal">
+            <div class="evo-img"><img src="assets/img/research/contact-puck.webp" alt="A puck that keeps the sensor flat" width="1100" height="480" loading="lazy"></div>
+            <div class="evo-txt"><span class="mono">V3</span><h3>A puck that keeps the sensor flat</h3><p>The sensor is only 0.15 mm thick, so glue or tape would leave a bump. A contact puck, locked in with a 45° chamfer, sits on top of it, spreads the load and keeps it from bending. Dupont connectors avoid soldering heat, which can damage the sensor.</p></div>
+          </article>
+          <article class="evo reveal">
+            <div class="evo-img"><img src="assets/img/research/final-insole.webp" alt="The study insole" width="960" height="438" loading="lazy"></div>
+            <div class="evo-txt"><span class="mono">Final</span><h3>The study insole</h3><p>Six sensors: the 1st, 4th and 5th metatarsals, the heel, and the inner and outer arches. Printed in TPU 95A with 25% gyroid infill and no top or bottom layers, so it flexes evenly and prints faster. A screw-on cover holds the wires in their channels and stiffens the midfoot.</p></div>
+          </article>
+          <article class="evo reveal">
+            <div class="evo-img"><img src="assets/img/research/electronics-mount.webp" alt="Logger on a shoe-horn clip" width="882" height="584" loading="lazy"></div>
+            <div class="evo-txt"><span class="mono">Mount</span><h3>Logger on a shoe-horn clip</h3><p>An Arduino Nano, micro-SD module and 2 × AAA batteries rode on a clip that presses onto the back of almost any shoe, logging every reading to a CSV file.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section r-data">
+      <div class="wrap">
+        <div class="section-head"><div><p class="mono">Methods · Data</p><h2>Five gaits,<br><em>step by step.</em></h2></div>
+          <p>One subject wore the insole in the same running shoe for every recording, on the same surface, simulating four abnormal gaits.</p></div>
+        <div class="gaits">
+          <div class="reveal"><h3>Standard</h3><p>Everyday walking. A 17-minute walk around the neighborhood.</p><b>850 steps</b></div>
+          <div class="reveal"><h3>Limp</h3><p>Antalgic: less time on the painful foot.</p><b>38 steps</b></div>
+          <div class="reveal"><h3>Tiptoe</h3><p>Equinus: the ankle stays pointed.</p><b>37 steps</b></div>
+          <div class="reveal"><h3>Duck-walk</h3><p>Out-toed: feet turned outward.</p><b>25 steps</b></div>
+          <div class="reveal"><h3>Heel-walk</h3><p>Like calcaneal gait: weight held on the heel.</p><b>37 steps</b></div>
+        </div>
+        <div class="pipeline">
+          <div class="reveal"><span class="mono">01 · Split</span><h3>Find each step</h3><p>When all six sensors read zero, the foot is in the air. Everything between two of those gaps is one step.</p></div>
+          <div class="reveal"><span class="mono">02 · Clean</span><h3>Drop the glitches</h3><p>A two-pass filter removed standing still and short glitches, keeping 987 of 1,007 steps. Forty standard steps were sampled so the long walk didn't outweigh the rest.</p></div>
+          <div class="reveal"><span class="mono">03 · Measure</span><h3>Five numbers per step</h3><p>How long the foot was down, heel vs forefoot, inner vs outer side, and the share of pressure on the heel and on the forefoot.</p></div>
+          <div class="reveal"><span class="mono">04 · Group</span><h3>Let k-means sort them</h3><p>The numbers were standardized and grouped with k-means, which is never told the gait labels. Five groups scored best on the silhouette test (0.603).</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section r-results">
+      <div class="wrap results-grid">
+        <div>
+          <p class="mono">Results</p>
+          <h2>170 of 177 steps<br><em>landed in the right group.</em></h2>
+          <ul class="takeaways">
+            <li><strong>Heel-walk and tiptoe: perfect.</strong> They sit at opposite ends of the heel-vs-forefoot index, +1.00 and −1.00 on average.</li>
+            <li><strong>Standard 39/40, limp 36/38.</strong> Timing and balance were enough to separate them.</li>
+            <li><strong>Duck-walk was hardest, 21/25.</strong> Pressure sensors show <em>where</em> the foot presses, not <em>which way it points</em>. An orientation sensor would close that gap.</li>
+          </ul>
+          <p class="fine">Adjusted Rand Index 0.908 · Normalized Mutual Information 0.903</p>
+        </div>
+        <div class="matrix-card reveal">
+          <p class="mono">Recorded gait → group k-means chose</p>
+          <table class="matrix">
+            <thead><tr><th></th><th scope="col">Standard</th><th scope="col">Limp</th><th scope="col">Tiptoe</th><th scope="col">Duck-walk</th><th scope="col">Heel-walk</th></tr></thead>
+            <tbody>
+<tr><th scope="row">Standard<small>40 steps</small></th><td style="--a:0.97" class=diag>39</td><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:0.03">1</td></tr>
+<tr><th scope="row">Limp<small>38 steps</small></th><td style="--a:0.00"></td><td style="--a:0.95" class=diag>36</td><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:0.05">2</td></tr>
+<tr><th scope="row">Tiptoe<small>37 steps</small></th><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:1.00" class=diag>37</td><td style="--a:0.00"></td><td style="--a:0.00"></td></tr>
+<tr><th scope="row">Duck-walk<small>25 steps</small></th><td style="--a:0.08">2</td><td style="--a:0.08">2</td><td style="--a:0.00"></td><td style="--a:0.84" class=diag>21</td><td style="--a:0.00"></td></tr>
+<tr><th scope="row">Heel-walk<small>37 steps</small></th><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:0.00"></td><td style="--a:1.00" class=diag>37</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section r-next">
+      <div class="wrap split">
+        <div>
+          <p class="mono">Limitations</p>
+          <h2>What this study<br><em>can't say yet.</em></h2>
+          <ul class="limits">
+            <li>One subject, and the abnormal gaits were simulated, so the results don't yet show it works for other people or real conditions.</li>
+            <li>About 24 readings a second gives roughly 15 per step, so fast changes can be missed.</li>
+            <li>Three of the five numbers all describe heel vs forefoot, which gives that balance extra weight.</li>
+          </ul>
+        </div>
+        <div>
+          <p class="mono">What came next</p>
+          <h2>From study<br><em>to Underfoot.</em></h2>
+          <ul class="nexts">
+            <li><b>More sensors</b>A seventh sensor in the current insole.</li>
+            <li><b>Smaller electronics</b>An ESP32-S3 logger with a rechargeable battery, strapped to the ankle instead of clipped to the shoe.</li>
+            <li><b>Foot orientation</b>An IMU to catch what pressure alone misses, like a turned-out foot.</li>
+          </ul>
+          <p class="code-link"><a class="btn btn-ghost" href="https://github.com/Cobalt-Walnut/Insole-Research-Paper">Code &amp; CAD on GitHub ↗</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="foot-top">
+        <div><a class="foot-brand" href="index.html">underfoot<span>.</span></a><p>Your footprint, your fit. Every step mapped underfoot.</p></div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="index.html">Product</a><a href="business.html">For clinics &amp; stores</a><a href="research.html">Research</a><a href="about.html">About</a>
+          <a href="waitlist.html">Waitlist</a><a href="mailto:underfoot-co@proton.me">underfoot-co@proton.me</a>
+        </nav>
+      </div>
+      <div class="foot-bottom"><span>© Underfoot 2026</span><span>Underfoot provides movement data. It does not diagnose or treat medical conditions.</span><a href="#main">Back to top ↑</a></div>
+    </div>
+  </footer>
+</body>
+</html>
