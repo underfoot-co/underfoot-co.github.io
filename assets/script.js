@@ -36,7 +36,51 @@
     return span > 0 ? clamp(-r.top / span) : 0;
   };
 
-  const heroImg = document.querySelector(".hero-visual img");
+  /* ---------- scroll-scrubbed frame sequences (canvas.seq) ---------- */
+  const seqs = [...document.querySelectorAll("canvas.seq")].map(cv => {
+    const n = +cv.dataset.n, pat = cv.dataset.seq;
+    const src = i => pat.replace("###", String(i + 1).padStart(3, "0"));
+    const imgs = new Array(n), ctx = cv.getContext("2d");
+    const sec = cv.closest(".scene");
+    const s = { cv, n, imgs, ctx, sec, started: false, last: -1 };
+    s.load = () => {
+      if (s.started) return; s.started = true;
+      // coarse-to-fine so scrubbing works before everything has arrived
+      const order = [];
+      for (const step of [16, 8, 4, 2, 1]) for (let i = 0; i < n; i += step) if (!order.includes(i)) order.push(i);
+      if (!order.includes(n - 1)) order.splice(1, 0, n - 1);
+      let k = 0;
+      const next = () => {
+        if (k >= order.length) return;
+        const i = order[k++], im = new Image();
+        im.decoding = "async"; im.src = src(i);
+        im.onload = () => { imgs[i] = im; s.lastKey = null; onScroll(); next(); };
+        im.onerror = next;
+      };
+      for (let c = 0; c < 4; c++) next();
+    };
+    const near = i => { for (let d = 0; d < n; d++) { if (imgs[i - d]) return i - d; if (imgs[i + d]) return i + d; } return -1; };
+    s.draw = p => {
+      const f = clamp(p) * (n - 1), i = Math.floor(f), a = f - i;
+      const key = Math.round(f * 8);
+      if (key === s.lastKey) return; s.lastKey = key;
+      const j = imgs[i] ? i : near(i);
+      if (j < 0) return;
+      ctx.clearRect(0, 0, cv.width, cv.height);
+      ctx.globalAlpha = 1; ctx.drawImage(imgs[j], 0, 0, cv.width, cv.height);
+      if (j === i && a > 0.04 && imgs[i + 1]) { ctx.globalAlpha = a; ctx.drawImage(imgs[i + 1], 0, 0, cv.width, cv.height); }
+      ctx.globalAlpha = 1;
+      s.last = j;
+    };
+    if ("eager" in cv.dataset) s.load();
+    return s;
+  });
+  if ("IntersectionObserver" in window) {
+    const lio = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { const s = seqs.find(q => q.cv === e.target); if (s) s.load(); lio.unobserve(e.target); }
+    }), { rootMargin: "150% 0px" });
+    seqs.forEach(s => lio.observe(s.cv));
+  } else seqs.forEach(s => s.load());
   const pressure = document.querySelector(".pressure");
   const process = document.querySelector(".process");
   const explodes = [...document.querySelectorAll(".explode")];
@@ -57,10 +101,7 @@
   function frame() {
     const vh = window.innerHeight;
 
-    if (heroImg && !reduce) {
-      const y = clamp(window.scrollY / vh, 0, 1.2);
-      heroImg.style.transform = `translateY(${y * 70}px) rotate(${-6 + y * 10}deg) scale(${1 - y * 0.08})`;
-    }
+    seqs.forEach(s => s.draw(reduce ? 0 : progressOf(s.sec)));
 
     if (big && words.length) {
       const r = big.getBoundingClientRect();
@@ -94,11 +135,9 @@
     }
 
     if (process) {
-      const p = progressOf(process);
-      const stage = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
-      process.querySelectorAll(".process-stage figure").forEach((f, i) => f.classList.toggle("on", i === stage));
-      process.querySelectorAll(".process-steps div").forEach((d, i) => d.classList.toggle("on", i <= stage));
-      process.querySelector(".process-steps").style.setProperty("--p", clamp(p * 1.06).toFixed(3));
+      const p = progressOf(process), fr = 1 + p * 95;
+      process.querySelectorAll(".pstep").forEach(d => d.classList.toggle("on", fr >= +d.dataset.from - 0.5 && fr < +d.dataset.to + 0.5));
+      process.querySelector(".process-bar").style.setProperty("--p", p.toFixed(3));
     }
 
     explodes.forEach(sec => {
