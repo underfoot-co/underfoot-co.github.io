@@ -135,7 +135,7 @@
     }
 
     if (process) {
-      const p = progressOf(process), fr = 1 + p * 95;
+      const n = +process.querySelector("canvas.seq").dataset.n, p = progressOf(process), fr = 1 + p * (n - 1);
       process.querySelectorAll(".pstep").forEach(d => d.classList.toggle("on", fr >= +d.dataset.from - 0.5 && fr < +d.dataset.to + 0.5));
       process.querySelector(".process-bar").style.setProperty("--p", p.toFixed(3));
     }
