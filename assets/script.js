@@ -298,10 +298,10 @@
   const vid = dlg.querySelector("video");
   const close = () => { vid.pause(); dlg.close(); };
   document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => {
-    dlg.showModal();
+    dlg.showModal(); document.documentElement.classList.add("vid-open");
     const p = vid.play(); if (p && p.catch) p.catch(() => {});
   }));
   dlg.querySelector(".vid-close").addEventListener("click", close);
   dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
-  dlg.addEventListener("close", () => vid.pause());
+  dlg.addEventListener("close", () => { vid.pause(); document.documentElement.classList.remove("vid-open"); });
 })();
