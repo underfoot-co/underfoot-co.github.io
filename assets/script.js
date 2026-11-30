@@ -286,3 +286,18 @@
     });
   });
 })();
+
+/* MVP video modal */
+(() => {
+  const dlg = document.querySelector(".vid-modal");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  const vid = dlg.querySelector("video");
+  const close = () => { vid.pause(); dlg.close(); };
+  document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => {
+    dlg.showModal();
+    const p = vid.play(); if (p && p.catch) p.catch(() => {});
+  }));
+  dlg.querySelector(".vid-close").addEventListener("click", close);
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => vid.pause());
+})();

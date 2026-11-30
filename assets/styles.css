@@ -532,3 +532,23 @@ p { margin: 0; }
   .explode.dark .stack { width: 86vw; margin: 30vw auto 0; }
   .explode.dark .callout span { font-size: 10.5px; }
 }
+
+/* ---------- MVP video: hero button, waitlist card, modal ---------- */
+.btn-play .play-ico { width: 0; height: 0; border-left: 10px solid var(--orange); border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-right: 2px; }
+.vid-card { position: relative; display: block; width: 100%; max-width: 520px; margin: 22px 0 8px; padding: 0; border: 0; border-radius: 18px; overflow: hidden; cursor: pointer; background: var(--night); aspect-ratio: 16 / 9; box-shadow: 0 18px 40px -22px rgba(7,43,48,.55); }
+.vid-card img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s var(--ease); }
+.vid-card:hover img { transform: scale(1.03); }
+.vid-play { position: absolute; right: 14px; bottom: 12px; width: 56px; height: 56px; border-radius: 50%; background: var(--orange); box-shadow: 0 8px 24px rgba(0,0,0,.35); transition: transform .25s var(--ease); }
+.vid-play::after { content: ""; position: absolute; left: 22px; top: 17px; border-left: 17px solid var(--ink); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.vid-card:hover .vid-play { transform: scale(1.08); }
+.vid-cap { position: absolute; left: 14px; bottom: 24px; color: var(--paper); font-size: 12px; background: rgba(7,43,48,.7); padding: 6px 10px; border-radius: 999px; }
+.vid-modal { width: min(92vw, calc(86svh * 16 / 9), 1280px); max-width: none; padding: 0; border: 0; border-radius: 16px; background: #000; overflow: visible; }
+.vid-modal::backdrop { background: rgba(4, 20, 23, .86); backdrop-filter: blur(4px); }
+.vid-modal video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; }
+.vid-close { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--paper); color: var(--ink); font: 700 24px/1 var(--text); cursor: pointer; }
+@media (max-width: 600px) {
+  .vid-modal { width: 100vw; border-radius: 0; }
+  .vid-modal video { border-radius: 0; }
+  .vid-close { top: -52px; right: 12px; }
+  .vid-card { margin-top: 18px; }
+}
