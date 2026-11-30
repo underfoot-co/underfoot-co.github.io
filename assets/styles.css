@@ -289,8 +289,8 @@ p { margin: 0; }
 /* ---------- footer ---------- */
 .site-footer { background: var(--night); color: #B9D0D0; padding: 56px 0 30px; }
 .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 30px; flex-wrap: wrap; padding-bottom: 34px; border-bottom: 1px solid rgba(247, 245, 240, .14); }
-.foot-brand { font: 800 30px var(--heading); color: var(--paper); text-decoration: none; }
-.foot-brand span { color: var(--orange); }
+.foot-brand { display: inline-block; line-height: 0; }
+.foot-brand img { height: 52px; width: auto; display: block; margin-left: -5px; }
 .foot-top p { margin-top: 8px; }
 .foot-links { display: flex; gap: 26px; flex-wrap: wrap; }
 .foot-links a { color: var(--paper); text-decoration: none; font-weight: 600; font-size: 14px; }
