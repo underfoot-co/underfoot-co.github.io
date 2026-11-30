@@ -614,3 +614,4 @@ html { overflow-x: clip; }
   .rc-row > div:nth-child(3) { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 12px; }
   .rc-row b { font-size: 30px; }
 }
+.vid-modal video::cue { font-family: "DM Sans", system-ui, sans-serif; font-size: clamp(14px, 2.1vw, 22px); line-height: 1.35; color: #F7F5F0; background: rgba(7, 43, 48, .82); }
