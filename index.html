@@ -15,8 +15,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,800,60,1;1,9..144,800,60,1&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=16">
-  <script src="assets/script.js?v=16" defer></script>
+  <link rel="stylesheet" href="assets/styles.css?v=19">
+  <script src="assets/script.js?v=19" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
             <p class="hero-lede">A custom 3D-printed insole shaped from your barefoot print, with seven pressure sensors tracking every step from heel strike to toe-off.</p>
             <div class="hero-actions">
               <a class="btn btn-orange" href="waitlist.html">Join the waitlist ↗</a>
-              <a class="btn btn-ghost" href="#how">See how it works</a>
+              <button class="btn btn-ghost btn-play" type="button" data-video><span class="play-ico" aria-hidden="true"></span>Watch the video · 1:18</button>
             </div>
           </div>
           <div class="hero-visual">
@@ -138,7 +138,7 @@
           <div class="scene-copy">
             <p class="mono">The datalogger</p>
             <h2>Small enough<br><em>to forget.</em></h2>
-            <p class="lede">The logger straps to your ankle with a velcro band and plugs into the insole with one connector. It records every step to a micro-SD card. Designed with our product adviser, an MIT alum.</p>
+            <p class="lede">The logger plugs into the insole with one connector and records every step to a micro-SD card, all in one small printed case. Designed with our product adviser, an MIT alum.</p>
           </div>
           <div class="stack" style="aspect-ratio:1038/555">
             <img src="assets/img/logger-lower.webp" alt="" width="1038" height="555" loading="lazy">
@@ -260,7 +260,7 @@
   <footer class="site-footer">
     <div class="wrap">
       <div class="foot-top">
-        <div><a class="foot-brand" href="index.html">underfoot<span>.</span></a><p>Your footprint, your fit. Every step mapped underfoot.</p></div>
+        <div><a class="foot-brand" href="index.html" aria-label="Underfoot home"><img src="assets/underfoot-logo-light.svg" alt="Underfoot" width="974" height="380"></a><p>Your footprint, your fit. Every step mapped underfoot.</p></div>
         <nav class="foot-links" aria-label="Footer">
           <a href="index.html">Product</a><a href="business.html">For clinics &amp; stores</a><a href="research.html">Research</a><a href="about.html">About</a>
           <a href="waitlist.html">Waitlist</a><a href="mailto:underfoot-co@proton.me">underfoot-co@proton.me</a>
@@ -269,6 +269,12 @@
       <div class="foot-bottom"><span>© Underfoot 2026</span><span>Underfoot provides movement data. It does not diagnose or treat medical conditions.</span><a href="#main">Back to top ↑</a></div>
     </div>
   </footer>
+  <dialog class="vid-modal" aria-label="Underfoot video">
+    <button class="vid-close" type="button" aria-label="Close video">×</button>
+    <video controls playsinline preload="none" poster="assets/video/underfoot-mvp-poster.jpg">
+      <source src="assets/video/underfoot-mvp.mp4" type="video/mp4">
+    </video>
+  </dialog>
   <a class="to-top" href="#main" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
 </body>
 </html>

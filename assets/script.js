@@ -125,7 +125,7 @@
   function frame() {
     const vh = window.innerHeight;
 
-    seqs.forEach(s => { const r = progressOf(s.sec); s.draw(reduce ? 0 : s.sec.classList.contains("hero") ? clamp(r / 0.85) : s.sec.classList.contains("process") ? clamp((r - 0.08) / 0.92) : r); });
+    seqs.forEach(s => { const r = progressOf(s.sec); s.draw(s.sec.classList.contains("hero") ? clamp(r / 0.85) : s.sec.classList.contains("process") ? clamp((r - 0.08) / 0.92) : r); });
 
     if (big && words.length) {
       const st = big.closest(".statement");
@@ -161,7 +161,7 @@
     if (process) {
       const raw = progressOf(process), INTRO = 0.08;
       const intro = 1 - clamp(raw / INTRO); const iv = intro * intro * (3 - 2 * intro);
-      process.querySelector(".scene-pin").style.setProperty("--intro", reduce ? 0 : iv.toFixed(3));
+      process.querySelector(".scene-pin").style.setProperty("--intro", iv.toFixed(3));
       const pc = seqs.find(q => q.sec === process), n = pc.n, p = clamp((raw - INTRO) / (1 - INTRO)), fr = 1 + pc.map(p) * (n - 1);
       process.querySelectorAll(".pstep").forEach(d => d.classList.toggle("on", fr >= +d.dataset.from - 0.5 && fr < +d.dataset.to + 0.5));
       process.querySelector(".process-bar").style.setProperty("--p", p.toFixed(3));
@@ -252,7 +252,11 @@
     if (pageHint) pageHint.classList.toggle("show", window.scrollY < 60 && document.documentElement.scrollHeight > window.innerHeight * 1.25);
     if (toTop) toTop.classList.toggle("show", window.scrollY > window.innerHeight * 1.2);
     const nearEnd = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 140;
-    const dockOn = window.scrollY > window.innerHeight * (document.querySelector(".hero.scene") ? 1.4 : 0.5) && !nearEnd;
+    const proc = document.querySelector(".process");
+    let inProc = false;
+    if (proc) { const r = proc.getBoundingClientRect(); inProc = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.6; }
+    document.body.classList.toggle("in-process", inProc);
+    const dockOn = window.scrollY > window.innerHeight * (document.querySelector(".hero.scene") ? 1.4 : 0.5) && !nearEnd && !inProc;
     dock.classList.toggle("show", dockOn);
     document.body.classList.toggle("dock-on", dockOn);
   }
@@ -285,4 +289,19 @@
       }
     });
   });
+})();
+
+/* MVP video modal */
+(() => {
+  const dlg = document.querySelector(".vid-modal");
+  if (!dlg || typeof dlg.showModal !== "function") return;
+  const vid = dlg.querySelector("video");
+  const close = () => { vid.pause(); dlg.close(); };
+  document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => {
+    dlg.showModal();
+    const p = vid.play(); if (p && p.catch) p.catch(() => {});
+  }));
+  dlg.querySelector(".vid-close").addEventListener("click", close);
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); });
+  dlg.addEventListener("close", () => vid.pause());
 })();
