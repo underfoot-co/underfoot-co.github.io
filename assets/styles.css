@@ -542,13 +542,14 @@ p { margin: 0; }
 .vid-play::after { content: ""; position: absolute; left: 22px; top: 17px; border-left: 17px solid var(--ink); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
 .vid-card:hover .vid-play { transform: scale(1.08); }
 .vid-cap { position: absolute; left: 14px; bottom: 24px; color: var(--paper); font-size: 12px; background: rgba(7,43,48,.7); padding: 6px 10px; border-radius: 999px; }
-.vid-modal { width: min(92vw, calc(86svh * 16 / 9), 1280px); max-width: none; padding: 0; border: 0; border-radius: 16px; background: #000; overflow: visible; }
-.vid-modal::backdrop { background: rgba(4, 20, 23, .86); backdrop-filter: blur(4px); }
-.vid-modal video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; background: #000; }
+.vid-modal { width: min(92vw, calc(86svh * 16 / 9), 1280px); max-width: none; padding: 0; border: 0; border-radius: 0; background: #000; overflow: visible; }
+.vid-modal::backdrop { background: rgba(4, 20, 23, .92); }
+.vid-modal video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+html.vid-open *, html.vid-open *::before, html.vid-open *::after { animation-play-state: paused !important; }
+html.vid-open .dock { backdrop-filter: none; -webkit-backdrop-filter: none; }
 .vid-close { position: absolute; top: -48px; right: 0; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--paper); color: var(--ink); font: 700 24px/1 var(--text); cursor: pointer; }
 @media (max-width: 600px) {
   .vid-modal { width: 100vw; border-radius: 0; }
-  .vid-modal video { border-radius: 0; }
   .vid-close { top: -52px; right: 12px; }
   .vid-card { margin-top: 18px; }
 }
